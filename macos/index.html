@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    /* Bundled for the rail's Font button (Contents/Resources/fonts/). */
+    @font-face {
+      font-family: 'Anthropic Sans';
+      src: url('fonts/AnthropicSans-Romans-Variable-25x258.ttf') format('truetype');
+      font-weight: 300 800;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'Anthropic Sans';
+      src: url('fonts/AnthropicSans-Italics-Variable-25x258.ttf') format('truetype');
+      font-weight: 300 800;
+      font-style: italic;
+    }
+    :root {
+      --vscode-editor-foreground: #1e1e1e;
+      --vscode-editor-background: #ffffff;
+      --vscode-editorCursor-foreground: #000000;
+      --vscode-editor-selectionBackground: rgba(173, 214, 255, 0.6);
+      --vscode-editor-inactiveSelectionBackground: #e5ebf1;
+      --vscode-editor-selectionHighlightBackground: rgba(173, 214, 255, 0.35);
+      --vscode-editor-font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --vscode-editor-font-size: 18px;
+      --vscode-font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      /* Marker uses a proportional --vscode-editor-font-family for body text, so
+         code blocks need their own monospace var (else they'd render proportional). */
+      --code-font-family: 'SF Mono', Menlo, Monaco, 'Cascadia Code', 'Fira Code', monospace;
+      /* The document fonts the rail's Font button offers (font.ts). */
+      --marker-font-system: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --marker-font-serif: ui-serif, 'New York', 'Iowan Old Style', Georgia, serif;
+      --marker-font-anthropic: 'Anthropic Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --vscode-textLink-foreground: #0969da;
+      --vscode-textCodeBlock-background: rgba(0, 0, 0, 0.04);
+      --vscode-textBlockQuote-border: rgba(0, 0, 0, 0.15);
+      --vscode-editorWidget-border: rgba(0, 0, 0, 0.15);
+      --vscode-editorWarning-foreground: #9a6700;
+      --vscode-testing-iconPassed: #1a7f37;
+      --vscode-descriptionForeground: rgba(0, 0, 0, 0.5);
+      /* Marker is always light, even when macOS is dark: pin the change marks
+         rather than letting styles.css pick its dark defaults. */
+      --marker-change-bg: rgba(9, 105, 218, 0.08);
+      --marker-change-mark: #0969da;
+      --marker-comment-bg: rgba(130, 80, 223, 0.12);
+      --marker-comment-bg-hover: rgba(130, 80, 223, 0.19);
+      --marker-comment-bg-active: rgba(130, 80, 223, 0.25);
+      --marker-comment-mark: #8250df;
+    }
+    body {
+      margin: 0;
+      padding: 0;
+      background: #ffffff;
+      color: #1e1e1e;
+      overflow: hidden;
+    }
+    #editor {
+      width: 100%;
+      height: 100vh;
+    }
+  </style>
+  <link rel="stylesheet" href="styles.css?v=20260513-table-layout">
+</head>
+<body data-theme="light">
+  <div id="editor"></div>
+  <script src="editor.js?v=20260513-table-layout"></script>
+</body>
+</html>

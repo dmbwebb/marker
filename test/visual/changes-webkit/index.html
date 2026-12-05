@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Marker.app's page (macos/index.html) plus a stand-in rail; see changes_webkit.py. -->
+  <style>
+    :root {
+      --vscode-editor-foreground: #1e1e1e;
+      --vscode-editor-background: #ffffff;
+      --vscode-editorCursor-foreground: #000000;
+      --vscode-editor-selectionBackground: rgba(173, 214, 255, 0.6);
+      --vscode-editor-inactiveSelectionBackground: #e5ebf1;
+      --vscode-editor-selectionHighlightBackground: rgba(173, 214, 255, 0.35);
+      --vscode-editor-font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --vscode-editor-font-size: 18px;
+      --vscode-font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --code-font-family: 'SF Mono', Menlo, Monaco, 'Cascadia Code', 'Fira Code', monospace;
+      --vscode-textLink-foreground: #0969da;
+      --vscode-textCodeBlock-background: rgba(0, 0, 0, 0.04);
+      --vscode-textBlockQuote-border: rgba(0, 0, 0, 0.15);
+      --vscode-editorWidget-border: rgba(0, 0, 0, 0.15);
+      --vscode-editorWarning-foreground: #9a6700;
+      --vscode-testing-iconPassed: #1a7f37;
+      --vscode-descriptionForeground: rgba(0, 0, 0, 0.5);
+      --marker-change-bg: rgba(9, 105, 218, 0.08);
+      --marker-change-mark: #0969da;
+      --marker-comment-bg: rgba(130, 80, 223, 0.12);
+      --marker-comment-bg-hover: rgba(130, 80, 223, 0.19);
+      --marker-comment-bg-active: rgba(130, 80, 223, 0.25);
+      --marker-comment-mark: #8250df;
+    }
+    body { margin: 0; padding: 0; background: #ffffff; color: #1e1e1e; overflow: hidden; }
+    #editor { width: 100%; height: 100vh; }
+
+    /* Stand-in rail (the real one is src/webview/rail.ts). */
+    .fr-rail { position: absolute; top: 16px; left: 12px; z-index: 30; display: flex; flex-direction: column; gap: 6px; width: 34px; align-items: center; }
+    .fr-btn { position: relative; width: 32px; height: 32px; border: 0; border-radius: 16px; background: none; color: rgba(0,0,0,.54); display: grid; place-items: center; cursor: pointer; padding: 0; }
+    .fr-btn:hover { background: rgba(0,0,0,.065); color: #1e1e1e; }
+    .fr-btn.fr-on { background: rgba(9,105,218,.11); color: #0969da; }
+    .fr-btn.fr-off { color: rgba(0,0,0,.26); }
+    .fr-ico svg { width: 19px; height: 19px; display: block; }
+    .fr-dot { position: absolute; top: 5px; right: 5px; width: 7px; height: 7px; border-radius: 50%; background: #0969da; box-shadow: 0 0 0 1.5px #fff; }
+    .fr-press .fr-ico { animation: frpress .52s cubic-bezier(.3,.7,.3,1); }
+    @keyframes frpress { 30% { transform: translateY(2.5px) scale(.82); } 62% { transform: scale(1.1); } }
+    .fr-panel { position: absolute; inset: 0 auto 0 0; z-index: 25; width: 322px; padding-left: 58px; box-sizing: border-box; background: #f9f9fa; box-shadow: inset -1px 0 0 rgba(0,0,0,.1); display: flex; flex-direction: column; font-family: -apple-system, sans-serif; }
+    .fr-panel[hidden] { display: none; }
+    /* CodeMirror owns .cm-editor's class list, so the room is reserved with :has(), as the real rail does. */
+    .cm-editor:has(> .fr-panel:not([hidden])) { padding-left: 322px; box-sizing: border-box; }
+    .fr-head { height: 46px; flex: none; display: flex; align-items: center; gap: 8px; padding: 0 8px 0 14px; }
+    .fr-head b { font-size: 13px; font-weight: 650; flex: 1; }
+    .fr-close { width: 26px; height: 26px; border: 0; background: none; border-radius: 6px; color: rgba(0,0,0,.48); display: grid; place-items: center; padding: 0; cursor: pointer; }
+    .fr-close svg { width: 17px; height: 17px; }
+    .fr-body { flex: 1; overflow-y: auto; padding-bottom: 16px; }
+    .fr-toast { position: absolute; left: 50%; bottom: 22px; z-index: 80; transform: translate(-50%, 14px); opacity: 0; pointer-events: none; background: #24292f; color: #fff; border-radius: 10px; padding: 8px 14px; font: 13px -apple-system, sans-serif; display: flex; gap: 14px; align-items: center; }
+    .fr-toast.fr-shown { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+    .fr-toast button { border: 0; background: rgba(255,255,255,.14); color: #fff; border-radius: 6px; padding: 4px 10px; font-weight: 600; cursor: pointer; }
+  </style>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-theme="light">
+  <div id="editor"></div>
+  <script src="harness.js"></script>
+</body>
+</html>

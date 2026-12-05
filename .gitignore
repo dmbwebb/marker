@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.vscode-test/
+*.vsix
+.DS_Store
+__pycache__/
+
+# Built by macos/build.sh
+macos/Marker.app/
+
+# The optional bundled font is not part of this repo
+macos/fonts/

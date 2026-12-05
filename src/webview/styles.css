@@ -1,0 +1,4041 @@
+/* Base editor styling */
+.cm-editor {
+  height: 100vh;
+  font-family: var(--vscode-editor-font-family, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
+  font-size: var(--vscode-editor-font-size, 18px);
+  line-height: 1.6;
+  color: var(--vscode-editor-foreground, #d4d4d4);
+  background: var(--vscode-editor-background, #1e1e1e);
+}
+
+.cm-editor .cm-content {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+.cm-editor .cm-cursor {
+  border-left-color: var(--vscode-editorCursor-foreground, #d4d4d4);
+}
+
+/* Dim the selection when focus is elsewhere (table cell, search panel, …) */
+.cm-editor .cm-selectionBackground {
+  background: var(--vscode-editor-inactiveSelectionBackground, rgba(38, 79, 120, 0.25)) !important;
+}
+
+.cm-editor.cm-focused .cm-selectionBackground {
+  background: var(--vscode-editor-selectionBackground, rgba(38, 79, 120, 0.5)) !important;
+}
+
+/* Markdown syntax markers are hidden via Decoration.replace({}) in CodeMirror,
+   not CSS — this gives CodeMirror accurate position mapping for clicks. */
+
+/* Inline formatting */
+.cm-md-bold {
+  font-weight: 700;
+}
+
+.cm-md-italic {
+  font-style: italic;
+}
+
+.cm-md-strikethrough {
+  text-decoration: line-through;
+  opacity: 0.7;
+}
+
+.cm-md-code {
+  font-family: var(--code-font-family, var(--vscode-editor-font-family, 'Fira Code', 'Cascadia Code', monospace));
+  background: var(--vscode-textCodeBlock-background, rgba(255, 255, 255, 0.06));
+  border-radius: 3px;
+  padding: 0.15em 0.3em;
+  font-size: 0.9em;
+}
+
+.cm-md-arrow {
+  display: inline-block;
+  min-width: 1.15em;
+  color: inherit;
+  font-family: inherit;
+  font-size: 1.08em;
+  font-weight: 500;
+  line-height: 1;
+  text-align: center;
+  /* List lines hang their prefixes; that indent must not shift this glyph. */
+  text-indent: 0;
+  vertical-align: -0.035em;
+}
+
+/* Headings */
+.cm-md-h1 {
+  font-size: 2em;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.cm-md-h2 {
+  font-size: 1.6em;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.cm-md-h3 {
+  font-size: 1.3em;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.cm-md-h4 {
+  font-size: 1.1em;
+  font-weight: 600;
+}
+
+.cm-md-h5 {
+  font-size: 1em;
+  font-weight: 600;
+}
+
+.cm-md-h6 {
+  font-size: 0.9em;
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+/* Links */
+.cm-md-link-text {
+  color: var(--vscode-textLink-foreground, #3794ff);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.cm-md-image-text {
+  color: var(--vscode-textLink-foreground, #3794ff);
+  font-style: italic;
+}
+
+/* Link actions sit above the document without revealing its Markdown. */
+.cm-link-popup {
+  position: fixed;
+  z-index: 100;
+  box-sizing: border-box;
+  width: 340px;
+  max-width: calc(100vw - 16px);
+  padding: 12px;
+  border: 1px solid var(--vscode-editorWidget-border, #d8d8dc);
+  border-radius: 10px;
+  background: var(--vscode-editorWidget-background, var(--vscode-editor-background, #fff));
+  color: var(--vscode-editor-foreground, #252528);
+  box-shadow: 0 5px 22px rgba(0, 0, 0, 0.18);
+  font: 13px/1.4 var(--vscode-font-family, -apple-system, BlinkMacSystemFont, sans-serif);
+}
+
+.cm-link-address {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-bottom: 10px;
+  user-select: text;
+}
+
+.cm-link-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.cm-link-popup button {
+  border: 1px solid transparent;
+  border-radius: 5px;
+  padding: 5px 9px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.cm-link-popup button:hover:not(:disabled) {
+  background: var(--vscode-toolbar-hoverBackground, rgba(127, 127, 127, 0.15));
+}
+
+.cm-link-popup button:disabled { opacity: 0.5; cursor: default; }
+.cm-link-popup button:focus-visible,
+.cm-link-popup input:focus {
+  outline: 2px solid var(--vscode-focusBorder, #007acc);
+  outline-offset: 1px;
+}
+
+.cm-link-popup label { display: block; font-weight: 600; }
+.cm-link-popup input {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 7px 0 10px;
+  border: 1px solid var(--vscode-input-border, #b6b6bc);
+  border-radius: 5px;
+  padding: 7px 8px;
+  background: var(--vscode-input-background, var(--vscode-editor-background, #fff));
+  color: var(--vscode-input-foreground, inherit);
+  font: 13px/1.4 var(--vscode-font-family, -apple-system, BlinkMacSystemFont, sans-serif);
+}
+
+.cm-link-popup .cm-link-save {
+  background: var(--vscode-button-background, #007acc);
+  color: var(--vscode-button-foreground, #fff);
+}
+.cm-link-popup .cm-link-save:hover { background: var(--vscode-button-hoverBackground, #0062a3); }
+.cm-link-error { color: var(--vscode-errorForeground, #c42b1c); }
+.cm-link-error:not(:empty) { margin: 0 0 10px; }
+
+/* Footnotes */
+.cm-md-footnote-ref {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.35em;
+  height: 1.35em;
+  padding: 0 0.24em;
+  border: 1px solid var(--vscode-editorWidget-border, rgba(127, 127, 127, 0.28));
+  border-radius: 999px;
+  background: rgba(127, 127, 127, 0.08);
+  color: var(--vscode-textLink-foreground, #3794ff);
+  font-size: 0.62em;
+  font-weight: 650;
+  font-family: inherit;
+  line-height: 1;
+  cursor: pointer;
+  vertical-align: super;
+  transform: translateY(-0.08em);
+}
+
+.cm-md-footnote-ref:hover {
+  background: rgba(55, 148, 255, 0.14);
+  border-color: var(--vscode-textLink-foreground, #3794ff);
+}
+
+.cm-md-footnote-ref.cm-md-footnote-missing {
+  color: var(--vscode-editorWarning-foreground, #cca700);
+  border-color: currentColor;
+  background: rgba(204, 167, 0, 0.1);
+}
+
+.cm-md-footnote-definition {
+  display: grid;
+  grid-template-columns: 3.15em minmax(0, 1fr);
+  column-gap: 0.75em;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.5em 0 0.5em 0.15em;
+  border-left: 2px solid var(--vscode-textLink-foreground, #3794ff);
+  background: linear-gradient(90deg, rgba(127, 127, 127, 0.08), rgba(127, 127, 127, 0));
+  color: var(--vscode-descriptionForeground, rgba(204, 204, 204, 0.78));
+  font-size: 0.92em;
+  line-height: 1.5;
+}
+
+.cm-md-footnote-definition.cm-md-footnote-unreferenced {
+  border-left-color: var(--vscode-editorWarning-foreground, #cca700);
+}
+
+.cm-md-footnote-nav {
+  align-self: start;
+  justify-self: center;
+}
+
+.cm-md-footnote-back {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.18em;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.cm-md-footnote-number {
+  align-self: start;
+  justify-self: center;
+  min-width: 1.45em;
+  height: 1.45em;
+  border-radius: 999px;
+  background: var(--vscode-textLink-foreground, #3794ff);
+  color: var(--vscode-editor-background, #ffffff);
+  font-size: 0.74em;
+  font-weight: 700;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.cm-md-footnote-back-label {
+  color: var(--vscode-descriptionForeground, rgba(127, 127, 127, 0.75));
+  font-size: 0.62em;
+  font-weight: 650;
+  line-height: 1;
+}
+
+.cm-md-footnote-back:hover .cm-md-footnote-number {
+  filter: brightness(1.08);
+}
+
+.cm-md-footnote-back:hover .cm-md-footnote-back-label {
+  color: var(--vscode-textLink-foreground, #3794ff);
+}
+
+.cm-md-footnote-back:disabled {
+  cursor: default;
+}
+
+.cm-md-footnote-back:disabled .cm-md-footnote-back-label {
+  opacity: 0.55;
+}
+
+.cm-md-footnote-unreferenced .cm-md-footnote-number {
+  background: var(--vscode-editorWarning-foreground, #cca700);
+}
+
+.cm-md-footnote-body {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.45em;
+}
+
+.cm-md-footnote-body p {
+  margin: 0;
+}
+
+.cm-md-footnote-body code {
+  font-family: var(--code-font-family, var(--vscode-editor-font-family, 'Fira Code', monospace));
+  background: var(--vscode-textCodeBlock-background, rgba(127, 127, 127, 0.12));
+  border-radius: 3px;
+  padding: 0.1em 0.3em;
+  font-size: 0.9em;
+}
+
+.cm-md-footnote-body a {
+  color: var(--vscode-textLink-foreground, #3794ff);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Lists — fixed-width spacer that replaces raw leading whitespace so each
+   nesting level indents by exactly one step (width set inline per depth) */
+.cm-md-list-indent {
+  display: inline-block;
+}
+
+/* Lists — bullet widget: glyph right-aligned in a fixed slot so item text
+   starts exactly where the line's hanging indent puts wrapped lines */
+.cm-md-bullet-widget {
+  display: inline-block;
+  width: 1.7em;
+  box-sizing: border-box;
+  text-align: right;
+  padding-right: 0.55em;
+  color: var(--vscode-editor-foreground, #d4d4d4);
+  line-height: 1;
+}
+
+.cm-md-bullet-glyph {
+  display: inline-block;
+  font-weight: 700;
+}
+
+/* Per-level glyph tuning (• ◦ ▪) — sized on the inner span so the slot
+   width above stays fixed */
+.cm-md-bullet-l0 .cm-md-bullet-glyph {
+  font-size: 1.2em;
+}
+
+.cm-md-bullet-l1 .cm-md-bullet-glyph {
+  font-size: 1.05em;
+}
+
+.cm-md-bullet-l2 .cm-md-bullet-glyph {
+  font-size: 0.9em;
+  vertical-align: 0.08em;
+}
+
+/* Ordered markers: right-aligned in the same slot geometry as bullets
+   (1.4em + the following raw space ≈ one indent step) */
+.cm-md-ordered {
+  display: inline-block;
+  min-width: 1.4em;
+  text-align: right;
+  color: var(--vscode-editor-foreground, #d4d4d4);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Checkbox widgets */
+.cm-md-checkbox-widget {
+  display: inline-flex;
+  position: relative;
+  width: 0.85em;
+  height: 0.85em;
+  box-sizing: border-box;
+  border: 1.5px solid var(--vscode-descriptionForeground, rgba(127, 127, 127, 0.65));
+  border-radius: 3px;
+  vertical-align: -0.08em;
+  margin-right: 0.25em;
+  cursor: pointer;
+}
+
+.cm-md-checkbox-widget.cm-md-unchecked {
+  background: transparent;
+}
+
+.cm-md-checkbox-widget.cm-md-checked {
+  border-color: var(--vscode-testing-iconPassed, #73c991);
+  background: var(--vscode-testing-iconPassed, #73c991);
+}
+
+.cm-md-checkbox-widget.cm-md-checked::after {
+  content: '';
+  position: absolute;
+  left: 0.26em;
+  top: 0.08em;
+  width: 0.22em;
+  height: 0.46em;
+  border: solid var(--vscode-editor-background, #ffffff);
+  border-width: 0 0.12em 0.12em 0;
+  transform: rotate(45deg);
+}
+
+/* Code blocks */
+.cm-md-codeblock {
+  font-family: var(--code-font-family, var(--vscode-editor-font-family, monospace));
+  background: var(--vscode-textCodeBlock-background, rgba(255, 255, 255, 0.04));
+  border-radius: 4px;
+  display: block;
+  padding: 0.5em 0;
+}
+
+/* Blockquotes */
+.cm-md-blockquote {
+  border-left: 3px solid var(--vscode-textBlockQuote-border, rgba(127, 127, 127, 0.3));
+  padding-left: 1em;
+  opacity: 0.85;
+}
+
+/* Whole-line quotes (blocks.ts): one 3px bar per nesting level, 1em apart,
+   drawn as a background so wrapped lines keep the bar and the indent. The
+   .cm-editor prefix out-specifies CodeMirror's `.ͼx .cm-line` padding. */
+.cm-editor .cm-line.cm-md-blockquote-line {
+  border-left: none;
+  padding-left: calc(var(--md-quote-depth, 1) * 1em);
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--vscode-textBlockQuote-border, rgba(127, 127, 127, 0.3)) 0 3px,
+    transparent 3px 1em
+  );
+  background-size: calc(var(--md-quote-depth, 1) * 1em) 100%;
+  background-repeat: no-repeat;
+}
+
+.cm-md-quote-marker {
+  color: var(--vscode-textBlockQuote-border, rgba(127, 127, 127, 0.5));
+  font-weight: 700;
+}
+
+/* Rendered images */
+.cm-md-image-widget {
+  display: block;
+  padding: 0.5em 0;
+  line-height: 0;
+}
+
+.cm-md-image-widget img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+
+.cm-md-image-widget.cm-md-image-error {
+  color: var(--vscode-editorWarning-foreground, #cca700);
+  font-style: italic;
+  font-size: 0.9em;
+  line-height: 1.6;
+  padding: 0.5em;
+  background: var(--vscode-textCodeBlock-background, rgba(255, 255, 255, 0.04));
+  border-radius: 4px;
+}
+
+/* Tables — rendered as HTML <table> widget */
+.cm-md-table-wrapper {
+  position: relative;
+  display: block;
+  margin: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  /* Reserve a bit of space on the right/bottom for + buttons */
+  padding: 0.5em 18px calc(0.5em + 4px) 0;
+}
+
+.cm-md-table-widget {
+  border-collapse: collapse;
+  font-size: 0.95em;
+  line-height: 1.5;
+  width: 100%;
+  max-width: 100%;
+}
+
+.cm-md-table-widget th,
+.cm-md-table-widget td {
+  padding: 0.3em 0.75em;
+  border: 1px solid var(--vscode-editorWidget-border, rgba(127, 127, 127, 0.25));
+  text-align: left;
+  vertical-align: top;
+  word-break: normal;
+  overflow-wrap: normal;
+  white-space: normal;
+  line-break: strict;
+  -webkit-line-break: normal;
+  /* Native cell selection while editing */
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+@media (max-width: 420px) {
+  .cm-md-table-widget th,
+  .cm-md-table-widget td {
+    min-width: 7rem;
+  }
+}
+
+.cm-md-table-widget th {
+  font-weight: 600;
+  background: rgba(127, 127, 127, 0.06);
+  border-bottom: 2px solid var(--vscode-editorWidget-border, rgba(127, 127, 127, 0.4));
+}
+
+.cm-md-table-widget tr:nth-child(even) td {
+  background: rgba(127, 127, 127, 0.03);
+}
+
+.cm-md-table-widget code.cm-md-table-code {
+  font-family: var(--code-font-family, var(--vscode-editor-font-family, 'Fira Code', monospace));
+  background: var(--vscode-textCodeBlock-background, rgba(127, 127, 127, 0.12));
+  border-radius: 3px;
+  padding: 0.1em 0.3em;
+  font-size: 0.9em;
+}
+
+.cm-md-table-widget del {
+  opacity: 0.7;
+}
+
+.cm-md-table-widget a.cm-md-table-link {
+  color: var(--vscode-textLink-foreground, #3794ff);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+/* Cell editing state — cell becomes contenteditable */
+.cm-md-table-widget .cm-md-cell-editing {
+  outline: 2px solid var(--vscode-focusBorder, #007acc);
+  outline-offset: -2px;
+  background: var(--vscode-editor-background, transparent);
+  cursor: text;
+  white-space: pre-wrap;
+}
+
+/* Native selection inside an editing cell. Out-specifies CodeMirror's
+   Prec.highest `.cm-content :focus::selection { Highlight !important }`
+   so cell selections match the editor theme, not the OS accent color. */
+.cm-editor .cm-content .cm-md-cell-editing:focus::selection,
+.cm-editor .cm-content .cm-md-cell-editing:focus *::selection {
+  background: var(--vscode-editor-selectionBackground, rgba(38, 79, 120, 0.5)) !important;
+}
+
+/* Multi-cell rectangular selection */
+.cm-md-table-widget .cm-md-cell-selected {
+  background: var(--vscode-editor-selectionBackground, rgba(38, 79, 120, 0.5)) !important;
+}
+
+/* + buttons (visible on hover) */
+.cm-md-table-add-row,
+.cm-md-table-add-col {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border: 1px solid var(--vscode-editorWidget-border, rgba(127, 127, 127, 0.3));
+  background: var(--vscode-editor-background, transparent);
+  color: var(--vscode-foreground, #d4d4d4);
+  border-radius: 3px;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.12s ease;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cm-md-table-wrapper:hover .cm-md-table-add-row,
+.cm-md-table-wrapper:hover .cm-md-table-add-col {
+  opacity: 0.85;
+}
+
+.cm-md-table-add-row:hover,
+.cm-md-table-add-col:hover {
+  opacity: 1 !important;
+  background: var(--vscode-button-secondaryBackground, rgba(127, 127, 127, 0.15));
+}
+
+.cm-md-table-add-row {
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 0;
+  width: 24px;
+  height: 14px;
+}
+
+.cm-md-table-add-col {
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 14px;
+  height: 24px;
+}
+
+/* Context menu */
+.cm-md-table-menu {
+  position: fixed;
+  z-index: 9999;
+  min-width: 200px;
+  background: var(--vscode-menu-background, #2d2d2d);
+  color: var(--vscode-menu-foreground, #d4d4d4);
+  border: 1px solid var(--vscode-menu-border, rgba(127, 127, 127, 0.3));
+  border-radius: 4px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  padding: 4px 0;
+  /* The menu lives inside .cm-editor (18px in Marker), not <body> (16px):
+     0.8em keeps Marker's 14.4px menu text. */
+  font-size: 0.8em;
+}
+
+.cm-md-table-menu-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 6px 14px;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  font-size: inherit;
+}
+
+.cm-md-table-menu-item:hover:not(:disabled) {
+  background: var(--vscode-menu-selectionBackground, rgba(127, 127, 127, 0.2));
+}
+
+.cm-md-table-menu-item:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.cm-md-table-menu-sep {
+  height: 1px;
+  background: var(--vscode-menu-border, rgba(127, 127, 127, 0.2));
+  margin: 4px 0;
+}
+
+/* Math — inline and display */
+.cm-md-math-inline {
+  display: inline;
+  vertical-align: middle;
+}
+
+.cm-md-math-inline mjx-container {
+  display: inline !important;
+}
+
+.cm-md-math-inline svg {
+  vertical-align: middle;
+}
+
+.cm-md-math-display {
+  display: block;
+  text-align: center;
+  padding: 0.5em 0;
+  overflow-x: auto;
+}
+
+.cm-md-math-display mjx-container {
+  display: block !important;
+}
+
+.cm-md-math-error {
+  color: var(--vscode-editorWarning-foreground, #cca700);
+  font-style: italic;
+  font-size: 0.9em;
+  background: var(--vscode-textCodeBlock-background, rgba(255, 255, 255, 0.04));
+  border-radius: 3px;
+  padding: 0.1em 0.3em;
+}
+
+/* Mermaid diagrams */
+.cm-md-mermaid-display {
+  display: block;
+  text-align: center;
+  padding: 0.5em 0;
+  overflow-x: auto;
+}
+
+.cm-md-mermaid-display svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.cm-md-mermaid-loading {
+  color: var(--vscode-descriptionForeground, rgba(204, 204, 204, 0.7));
+  font-style: italic;
+  font-size: 0.9em;
+  padding: 1em;
+  display: block;
+}
+
+.cm-md-mermaid-error {
+  color: var(--vscode-editorWarning-foreground, #cca700);
+  font-style: italic;
+  font-size: 0.9em;
+  background: var(--vscode-textCodeBlock-background, rgba(255, 255, 255, 0.04));
+  border-radius: 3px;
+  padding: 0.5em;
+  display: block;
+}
+
+/* Contents owns real layout space, never an overlay on the document. */
+.cm-editor:has(> .cm-md-toc-open:not(.cm-md-toc-compact)) {
+  box-sizing: border-box;
+  padding-left: 248px;
+}
+
+.cm-editor > .cm-md-toc-host {
+  flex: 0 0 auto;
+  min-height: 0;
+  box-sizing: border-box;
+  border-bottom: 1px solid var(--vscode-editorWidget-border, rgba(127, 127, 127, 0.2));
+}
+
+.cm-editor > .cm-md-toc-open:not(.cm-md-toc-compact) {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 248px;
+  border-bottom: 0;
+  border-right: 1px solid var(--vscode-editorWidget-border, rgba(127, 127, 127, 0.2));
+}
+
+.cm-md-toc-host {
+  display: flex;
+  flex-direction: column;
+  background: var(--vscode-sideBar-background, var(--vscode-editor-background, #1e1e1e));
+  color: var(--vscode-editor-foreground, #d4d4d4);
+  font-family: var(--vscode-font-family, -apple-system, BlinkMacSystemFont, sans-serif);
+}
+
+.cm-md-toc-host[hidden],
+.cm-md-toc-panel[hidden] {
+  display: none;
+}
+
+.cm-md-toc-toggle {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  align-self: flex-start;
+  flex: 0 0 auto;
+  gap: 8px;
+  min-height: 36px;
+  margin: 6px 8px;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: 600 12px/1.4 var(--vscode-font-family, -apple-system, BlinkMacSystemFont, sans-serif);
+  cursor: pointer;
+}
+
+.cm-md-toc-open .cm-md-toc-toggle {
+  align-self: stretch;
+}
+
+.cm-md-toc-toggle svg {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+}
+
+.cm-md-toc-toggle .cm-md-toc-chevron {
+  width: 14px;
+  height: 14px;
+  margin-left: auto;
+  color: var(--vscode-textLink-foreground, #3794ff);
+}
+
+.cm-md-toc-open .cm-md-toc-chevron {
+  transform: rotate(180deg);
+}
+
+.cm-md-toc-panel {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 4px 10px 16px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-gutter: stable;
+}
+
+.cm-md-toc-compact .cm-md-toc-panel {
+  max-height: min(30vh, 240px);
+}
+
+.cm-md-toc-compact .cm-md-toc-chevron {
+  transform: rotate(90deg);
+}
+
+.cm-md-toc-compact.cm-md-toc-open .cm-md-toc-chevron {
+  transform: rotate(-90deg);
+}
+
+.cm-md-toc-item {
+  appearance: none;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 32px;
+  background: transparent;
+  border: 0;
+  border-left: 2px solid transparent;
+  border-radius: 0 5px 5px 0;
+  padding: 7px 10px;
+  margin: 2px 0;
+  font: inherit;
+  font-size: 12px;
+  line-height: 1.45;
+  font-weight: 600;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.cm-md-toc-item-h2 {
+  padding-left: 22px;
+  font-weight: 400;
+}
+
+.cm-md-toc-toggle:hover,
+.cm-md-toc-item:hover {
+  background: var(--vscode-list-hoverBackground, rgba(127, 127, 127, 0.09));
+}
+
+.cm-md-toc-item.cm-md-toc-active {
+  border-left-color: var(--vscode-textLink-foreground, #3794ff);
+  color: var(--vscode-textLink-foreground, #3794ff);
+  background: color-mix(in srgb, var(--vscode-textLink-foreground, #3794ff) 9%, transparent);
+}
+
+.cm-md-toc-toggle:focus-visible,
+.cm-md-toc-item:focus-visible {
+  outline: 2px solid var(--vscode-focusBorder, #007acc);
+  outline-offset: -2px;
+}
+
+/* Horizontal rules */
+.cm-md-hr {
+  display: block;
+  text-align: center;
+  color: var(--vscode-editorWidget-border, rgba(127, 127, 127, 0.3));
+  border-bottom: 1px solid currentColor;
+  font-size: 0;
+  line-height: 0;
+  height: 1px;
+  margin: 1em 0;
+}
+
+/* Highlight (==text==) — Obsidian-style; var exists in VS Code themes, #ffec9e fallback for Marker's light theme */
+.cm-md-highlight {
+  background: var(--vscode-editor-findMatchHighlightBackground, #ffec9e);
+  border-radius: 2px;
+  padding: 0.05em 0.1em;
+  color: inherit;
+}
+
+/* ===== Obsidian-style callouts (callouts.ts) ===== */
+/* Group color per callout group: --vscode-charts-* in VS Code, light fallbacks
+   in Marker. Set on both the line classes and the widget marker classes. */
+.cm-md-callout-blue,
+.cm-md-callout-marker-blue {
+  --callout-color: var(--vscode-charts-blue, #2a6fdb);
+}
+.cm-md-callout-green,
+.cm-md-callout-marker-green {
+  --callout-color: var(--vscode-charts-green, #1a7f37);
+}
+.cm-md-callout-purple,
+.cm-md-callout-marker-purple {
+  --callout-color: var(--vscode-charts-purple, #7048c8);
+}
+.cm-md-callout-orange,
+.cm-md-callout-marker-orange {
+  --callout-color: var(--vscode-charts-orange, #b45309);
+}
+.cm-md-callout-red,
+.cm-md-callout-marker-red {
+  --callout-color: var(--vscode-charts-red, #d13438);
+}
+.cm-md-callout-gray,
+.cm-md-callout-marker-gray {
+  --callout-color: var(--vscode-descriptionForeground, #6e7781);
+}
+.cm-md-callout-violet,
+.cm-md-callout-marker-violet {
+  --callout-color: #8250df;
+}
+
+/* Every callout line: left border + tinted background. Padding, not margin
+   (block-spacing lesson); the .cm-editor prefix out-specifies CodeMirror's
+   injected `.ͼx .cm-line` padding rule. */
+.cm-editor .cm-line.cm-md-callout {
+  border-left: 3px solid var(--callout-color, #2a6fdb);
+  background: rgba(127, 127, 127, 0.07); /* fallback when color-mix is unsupported */
+  background: color-mix(in srgb, var(--callout-color, #2a6fdb) 8%, transparent);
+  padding-left: 1em;
+  padding-right: 0.5em;
+}
+
+/* Title row: bold in the group color (styles the in-flow explicit title
+   next to the icon widget, and the raw "> [!type] Title" text while
+   revealed); rounds the callout's top corners. */
+.cm-editor .cm-line.cm-md-callout-title-line {
+  border-top-left-radius: 4px;
+  border-top-right-radius: 4px;
+  padding-top: 0.3em;
+  font-weight: 600;
+  color: var(--callout-color, #2a6fdb);
+}
+
+.cm-editor .cm-line.cm-md-callout-last-line {
+  border-bottom-left-radius: 4px;
+  border-bottom-right-radius: 4px;
+  padding-bottom: 0.3em;
+}
+
+/* Rendered title widget on the title line: icon-only when the callout has
+   an explicit title (the title stays in the document flow, styled by the
+   title-line rule above); icon + capitalized type otherwise. The icon's
+   margin-right spaces it from both forms of title text. */
+.cm-md-callout-marker {
+  color: var(--callout-color, #2a6fdb);
+  font-weight: 600;
+}
+
+.cm-md-callout-icon {
+  display: inline-block;
+  margin-right: 0.45em;
+  font-weight: 700;
+  font-style: normal;
+}
+
+/* ---------- YAML frontmatter ---------- */
+/* The frontmatter box, drawn by frontmatterBox's layer under the selection.
+   Never give the frontmatter lines a background: drawSelection paints
+   selections behind the text, so a line background hides them. */
+.cm-md-frontmatter-layer .cm-md-frontmatter-box {
+  background: var(--vscode-textBlockQuote-background, #f6f6f4);
+  border-radius: 6px;
+}
+
+/* Content lines of the frontmatter block (decorations/frontmatter.ts).
+   Padding (not margin) insets the text in the box. */
+.cm-md-frontmatter-line {
+  font-family: var(--code-font-family, var(--vscode-editor-font-family, monospace));
+  font-size: 0.9em;
+  padding-left: 12px;
+  padding-right: 12px;
+}
+
+.cm-md-frontmatter-first {
+  padding-top: 4px;
+}
+
+.cm-md-frontmatter-last {
+  padding-bottom: 4px;
+}
+
+.cm-md-frontmatter-key {
+  color: var(--vscode-descriptionForeground, #6a737d);
+}
+
+/* The `---`/`...` delimiter lines, hidden or revealed: the same font in both
+   states keeps their height, so revealing them does not shift the document.
+   The descendant rule undoes the horizontal-rule rendering blocks.ts applies
+   to the opening delimiter (a Lezer HorizontalRule — .cm-md-hr collapses it
+   to a 1px line, which would make the revealed `---` invisible). */
+.cm-md-frontmatter-delim-line {
+  font-family: var(--code-font-family, var(--vscode-editor-font-family, monospace));
+  font-size: 0.9em;
+  color: var(--vscode-descriptionForeground, #6a737d);
+  padding-left: 12px;
+}
+
+.cm-md-frontmatter-delim-line .cm-md-hr {
+  display: inline;
+  font-size: inherit;
+  line-height: inherit;
+  height: auto;
+  border-bottom: none;
+  margin: 0;
+  color: inherit;
+  text-align: left;
+}
+
+/* ===== Find/replace bar (search-panel.ts) =====
+   A floating widget in the editor's top-right corner rather than a docked
+   strip: taking the panel wrapper out of flow means Cmd+F never reflows the
+   document. Colours route through --vscode-* widget/input variables so VS Code
+   themes drive it, with Marker's light values as fallbacks.
+
+   Sizes are fixed px, not em: the bar lives inside .cm-editor, whose font-size
+   tracks the editor zoom (Alt+Cmd+=), and chrome must not grow with the text. */
+
+/* The wrapper spans the full width but only the bar itself takes clicks, so the
+   empty area beside it still reaches the document. The extra specificity beats
+   CodeMirror's own `.cm-editor.cm-light .cm-panels` base-theme rules. */
+.cm-editor .cm-panels.cm-panels-top {
+  position: absolute;
+  display: flex;
+  justify-content: flex-end;
+  padding: 10px 14px 0;
+  background: transparent;
+  border-bottom: none;
+  pointer-events: none;
+}
+
+.cm-md-find {
+  pointer-events: auto;
+  box-sizing: border-box;
+  width: min(420px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 7px;
+  border-radius: 10px;
+  border: 1px solid var(--vscode-editorWidget-border, rgba(0, 0, 0, 0.12));
+  background: var(--vscode-editorWidget-background, #ffffff);
+  color: var(--vscode-editorWidget-foreground, #1f2328);
+  box-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.1),
+    0 6px 14px -4px rgba(0, 0, 0, 0.22);
+  font-family: var(--vscode-font-family, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
+  font-size: 13px;
+  line-height: 1.2;
+  animation: cm-md-find-enter 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Transform only, never opacity: an animation that starts at opacity 0 leaves
+   the bar invisible anywhere CSS animations are throttled — verified in a real
+   WKWebView whose window was off-screen, where the bar never appeared at all.
+   The resting state must be the visible one. */
+@keyframes cm-md-find-enter {
+  from {
+    transform: translateY(-8px);
+  }
+}
+
+.cm-md-find-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* `hidden` alone loses to `display: flex` above. */
+.cm-md-find-row[hidden],
+.cm-md-find-count[hidden] {
+  display: none;
+}
+
+/* ----- The find/replace fields ----- */
+
+/* One rounded surface holding icon, borderless input and counter, so they share
+   a single focus ring instead of three separate controls. */
+.cm-md-find-field {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 7px;
+  border-radius: 6px;
+  border: 1px solid var(--vscode-input-border, rgba(127, 127, 127, 0.35));
+  background: var(--vscode-input-background, #f4f5f7);
+  transition: border-color 120ms ease-out, box-shadow 120ms ease-out;
+}
+
+.cm-md-find-field:focus-within {
+  border-color: var(--vscode-focusBorder, #0969da);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--vscode-focusBorder, #0969da) 22%, transparent);
+}
+
+/* No match, or a regexp that will not compile. */
+.cm-md-find-field-problem {
+  border-color: var(--vscode-inputValidation-errorBorder, #d1242f);
+}
+
+.cm-md-find-field-problem:focus-within {
+  border-color: var(--vscode-inputValidation-errorBorder, #d1242f);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--vscode-inputValidation-errorBorder, #d1242f) 18%, transparent);
+}
+
+/* Icon slot; empty on the replace row so both inputs share a text baseline. */
+.cm-md-find-slot {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 13px;
+  height: 13px;
+  color: var(--vscode-descriptionForeground, #5b6169);
+}
+
+.cm-md-find-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--vscode-input-foreground, #1f2328);
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.2;
+}
+
+.cm-md-find-input::placeholder {
+  color: var(--vscode-input-placeholderForeground, #6a7078);
+}
+
+/* Muted via opacity on the widget foreground rather than
+   --vscode-descriptionForeground: that variable only clears 4.27:1 against VS
+   Code Dark+'s input background, under the 4.5:1 floor for 11px text. This
+   holds ~4.8:1 in Dark+ and ~6.5:1 in Marker while staying visibly secondary. */
+.cm-md-find-count {
+  flex: 0 0 auto;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+  color: var(--vscode-editorWidget-foreground, #1f2328);
+  opacity: 0.72;
+}
+
+.cm-md-find-field-problem .cm-md-find-count {
+  color: var(--vscode-errorForeground, #b3232c);
+}
+
+/* ----- Buttons and option chips ----- */
+
+.cm-md-find-group {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.cm-md-find-group-chips {
+  margin-left: 2px;
+  padding-left: 6px;
+  border-left: 1px solid var(--vscode-editorWidget-border, rgba(0, 0, 0, 0.1));
+}
+
+.cm-md-find-button,
+.cm-md-find-chip,
+.cm-md-find-disclosure,
+.cm-md-find-text-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  margin: 0;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background-color 120ms ease-out, color 120ms ease-out, border-color 120ms ease-out;
+}
+
+.cm-md-find-button,
+.cm-md-find-disclosure {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  color: var(--vscode-descriptionForeground, #5b6169);
+}
+
+.cm-md-find-chip {
+  min-width: 26px;
+  height: 24px;
+  padding: 0 5px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--vscode-descriptionForeground, #5b6169);
+}
+
+.cm-md-find-text-button {
+  height: 24px;
+  padding: 0 9px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--vscode-editorWidget-foreground, #1f2328);
+  border-color: var(--vscode-input-border, rgba(127, 127, 127, 0.35));
+  background: var(--vscode-input-background, #f4f5f7);
+}
+
+/* `ab` reads as whole-word matching the way it does in VS Code's find widget. */
+.cm-md-find-chip-word {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+.cm-md-find-button:hover:not(:disabled),
+.cm-md-find-chip:hover:not([aria-pressed='true']),
+.cm-md-find-disclosure:hover,
+.cm-md-find-text-button:hover:not(:disabled) {
+  background: var(--vscode-toolbar-hoverBackground, rgba(0, 0, 0, 0.07));
+  color: var(--vscode-editorWidget-foreground, #1f2328);
+}
+
+.cm-md-find-button:active:not(:disabled),
+.cm-md-find-chip:active,
+.cm-md-find-disclosure:active,
+.cm-md-find-text-button:active:not(:disabled) {
+  background: var(--vscode-toolbar-hoverBackground, rgba(0, 0, 0, 0.13));
+}
+
+.cm-md-find-chip[aria-pressed='true'] {
+  background: var(--vscode-inputOption-activeBackground, rgba(9, 105, 218, 0.13));
+  border-color: var(--vscode-inputOption-activeBorder, rgba(9, 105, 218, 0.5));
+  color: var(--vscode-inputOption-activeForeground, #0550ae);
+}
+
+.cm-md-find-button:disabled,
+.cm-md-find-text-button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.cm-md-find :is(button):focus-visible {
+  outline: 2px solid var(--vscode-focusBorder, #0969da);
+  outline-offset: 1px;
+}
+
+/* Rotates to point down when the replace row is open. */
+.cm-md-find-disclosure .cm-md-find-icon {
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cm-md-find-disclosure[aria-expanded='true'] .cm-md-find-icon {
+  transform: rotate(90deg);
+}
+
+.cm-md-find-icon {
+  width: 13px;
+  height: 13px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Keeps the replace field aligned under the find field. */
+.cm-md-find-disclosure-spacer {
+  flex: 0 0 auto;
+  width: 24px;
+}
+
+/* Must name every element that declares a transition above — including
+   .cm-md-find-disclosure itself, which takes one from the shared button rule
+   and not just its inner .cm-md-find-icon. */
+@media (prefers-reduced-motion: reduce) {
+  .cm-md-find,
+  .cm-md-find-disclosure,
+  .cm-md-find-disclosure .cm-md-find-icon,
+  .cm-md-find-button,
+  .cm-md-find-chip,
+  .cm-md-find-field,
+  .cm-md-find-text-button {
+    animation-duration: 1ms;
+    transition-duration: 1ms;
+  }
+}
+
+/* Below this width the centred 800px text column leaves no gutter worth
+   floating in — the bar would cover more than half of the first two lines — so
+   it docks instead: back in normal flow, full width, square, hairline bottom
+   border. Wide panes keep the floating bar and its untouched document.
+
+   Overlap while floating is (818 - viewportWidth / 2) px, reaching zero around
+   1636px; at 1100px it would already be 268px, hence the breakpoint here.
+
+   This reads the viewport, not the editor, so a narrow *split* pane inside a
+   wide VS Code window still floats. Container queries would be exact, but
+   `container-type` on .cm-editor adds containment that CodeMirror's own
+   measuring has not been tested against, and Marker — the app this bar was
+   designed for — is always a single full-window editor. */
+.cm-editor:has(> .cm-md-toc-open) .cm-panels.cm-panels-top {
+  position: sticky;
+  padding: 0;
+  pointer-events: auto;
+}
+
+.cm-editor:has(> .cm-md-toc-open) .cm-md-find {
+  width: 100%;
+  border-width: 0 0 1px;
+  border-radius: 0;
+  box-shadow: none;
+  animation: none;
+}
+
+@media (max-width: 1100px) {
+  .cm-editor .cm-panels.cm-panels-top {
+    position: sticky;
+    padding: 0;
+    pointer-events: auto;
+  }
+
+  .cm-md-find {
+    width: 100%;
+    border-width: 0 0 1px;
+    border-radius: 0;
+    box-shadow: none;
+    /* The document shifts to make room, so nothing needs to slide in. */
+    animation: none;
+  }
+}
+
+/* Narrow panes: let the controls wrap instead of squeezing the field away. */
+@media (max-width: 480px) {
+  .cm-md-find-row {
+    flex-wrap: wrap;
+  }
+
+  .cm-md-find-field {
+    flex-basis: 100%;
+    order: -1;
+  }
+}
+
+/* ----- Match highlighting -----
+   Amber keeps the universal find convention. The current match is deeper and
+   ringed so it stays legible while focus is in the find field and the real
+   selection has dimmed to its inactive colour. Deliberately a shade off
+   .cm-md-highlight above, which marks ==highlighted== content. */
+.cm-editor .cm-searchMatch {
+  background: var(--vscode-editor-findMatchHighlightBackground, #ffd27a);
+  border-radius: 2px;
+}
+
+.cm-editor .cm-searchMatch-selected {
+  background: var(--vscode-editor-findMatchBackground, #ffa53d);
+  box-shadow: inset 0 0 0 1px var(--vscode-editor-findMatchBorder, rgba(154, 79, 0, 0.55));
+}
+
+/* ===== Word count (word-count.ts) =====
+   A small frosted pill in the reading pane's bottom-left corner. Fixed px sizes:
+   it lives inside .cm-editor, whose font-size follows the editor zoom. Muted
+   text mixes the foreground at 62%, which keeps 12px labels above 4.5:1. */
+.cm-md-wordcount {
+  --wordcount-fg: var(--vscode-editor-foreground, #1e1e1e);
+  --wordcount-surface: var(--vscode-editorWidget-background, var(--vscode-editor-background, #ffffff));
+  --wordcount-accent: var(--vscode-textLink-foreground, #0969da);
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  height: 26px;
+  padding: 0 11px;
+  border-radius: 13px;
+  border: 1px solid color-mix(in srgb, var(--wordcount-fg) 10%, transparent);
+  background: color-mix(in srgb, var(--wordcount-surface) 92%, transparent);
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+  backdrop-filter: saturate(180%) blur(14px);
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.05),
+    0 4px 14px -6px rgba(0, 0, 0, 0.16);
+  color: color-mix(in srgb, var(--wordcount-fg) 62%, transparent);
+  font-family: var(--vscode-font-family, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  cursor: default;
+  -webkit-user-select: none;
+  user-select: none;
+  /* Hidden: fades out, then stops taking the pointer. */
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(3px) scale(0.97);
+  transform-origin: left bottom;
+  transition:
+    opacity 120ms ease-in,
+    transform 120ms ease-in,
+    visibility 0s linear 120ms,
+    background-color 120ms ease-out;
+}
+
+/* Shown: opacity snaps on and only the transform eases, so the pill is never
+   left invisible where animations are throttled (see the find bar's note). */
+.cm-md-wordcount.cm-md-wordcount-shown {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    transform 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 120ms ease-out;
+}
+
+.cm-md-wordcount:hover {
+  background: color-mix(in srgb, var(--wordcount-surface) 98%, transparent);
+}
+
+/* Clear of the Contents column when it is open beside the document. */
+.cm-editor:has(> .cm-md-toc-open:not(.cm-md-toc-compact)) > .cm-md-wordcount {
+  left: calc(248px + 14px);
+}
+
+/* Room to scroll the last line above the pill. */
+.cm-editor:has(> .cm-md-wordcount-shown) .cm-content {
+  padding-bottom: calc(2rem + 44px);
+}
+
+.cm-md-wordcount-count {
+  color: color-mix(in srgb, var(--wordcount-fg) 88%, transparent);
+  font-weight: 600;
+}
+
+.cm-md-wordcount-total,
+.cm-md-wordcount-unit {
+  margin-left: 0.3em;
+}
+
+.cm-md-wordcount-total:empty,
+.cm-md-wordcount-detail:empty {
+  display: none;
+}
+
+.cm-md-wordcount-detail::before {
+  content: '\00b7';
+  margin: 0 0.45em;
+  opacity: 0.7;
+}
+
+/* Characters slide in on hover. */
+.cm-md-wordcount-characters {
+  display: inline-block;
+  max-width: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-width 220ms cubic-bezier(0.16, 1, 0.3, 1), opacity 160ms ease-out;
+}
+
+.cm-md-wordcount:hover .cm-md-wordcount-characters {
+  max-width: 14em;
+  opacity: 1;
+}
+
+/* The selected share of the document, as a ring before the count. */
+.cm-md-wordcount-ring {
+  flex: none;
+  width: 0;
+  height: 13px;
+  margin-right: 0;
+  opacity: 0;
+  transform: rotate(-90deg);
+  transition: width 200ms cubic-bezier(0.16, 1, 0.3, 1), margin-right 200ms cubic-bezier(0.16, 1, 0.3, 1), opacity 140ms ease-out;
+}
+
+.cm-md-wordcount-selection .cm-md-wordcount-ring {
+  width: 13px;
+  margin-right: 6px;
+  opacity: 1;
+}
+
+.cm-md-wordcount-ring-track,
+.cm-md-wordcount-ring-fill {
+  fill: none;
+  stroke-width: 2.25;
+}
+
+.cm-md-wordcount-ring-track {
+  stroke: color-mix(in srgb, var(--wordcount-fg) 13%, transparent);
+}
+
+.cm-md-wordcount-ring-fill {
+  stroke: var(--wordcount-accent);
+  stroke-linecap: round;
+  transition: stroke-dasharray 200ms ease-out;
+}
+
+/* A round cap draws a dot even at zero length. */
+.cm-md-wordcount-ring-fill.cm-md-wordcount-ring-empty {
+  opacity: 0;
+}
+
+/* After the find bar's own reduced-motion block, which its test reads first. */
+@media (prefers-reduced-motion: reduce) {
+  .cm-md-wordcount,
+  .cm-md-wordcount.cm-md-wordcount-shown,
+  .cm-md-wordcount-ring,
+  .cm-md-wordcount-ring-fill,
+  .cm-md-wordcount-characters {
+    transition: none;
+  }
+
+  .cm-md-wordcount {
+    transform: none;
+  }
+}
+
+/* ===== Side rail (rail.ts, font.ts, comments/panel.ts) =====
+   Marker.app's tools: bare icon buttons in the editor's left margin, invisible
+   at rest. A panel opens in a column right of the rail and takes its room from
+   the document, as the Contents column does; below 760px it lies over the
+   document with a shadow. Fixed px sizes: chrome must not grow with the editor
+   zoom. Every rule here styles elements only the rail draws (or the editor
+   while one of them is open), so editors without a rail are untouched. Motion
+   is added only under prefers-reduced-motion: no-preference, at the end. */
+.cm-md-rail,
+.cm-md-rail-panel,
+.cm-md-rail-pop,
+.cm-md-rail-tip,
+.cm-md-rail-toast {
+  --rail-fg: var(--vscode-editor-foreground, #1e1e1e);
+  --rail-surface: var(--vscode-editorWidget-background, var(--vscode-editor-background, #ffffff));
+  --rail-panel: var(--vscode-sideBar-background, #f9f9fa);
+  --rail-accent: var(--vscode-textLink-foreground, #0969da);
+  --rail-violet: var(--cm-md-comment-mark, #8250df);
+  --rail-hair: color-mix(in srgb, var(--rail-fg) 10%, transparent);
+  --rail-dim: color-mix(in srgb, var(--rail-fg) 54%, transparent);
+  --rail-faint: color-mix(in srgb, var(--rail-fg) 40%, transparent);
+  --rail-font: var(--vscode-font-family, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
+  font-family: var(--rail-font);
+}
+
+/* Hidden: transparent and out of the pointer's way, but still focusable, so
+   the keyboard can reach it (focus shows it). */
+.cm-md-rail {
+  --rail-ring: var(--vscode-editor-background, #ffffff);
+  position: absolute;
+  top: 16px;
+  left: 12px;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 34px;
+  opacity: 0;
+  transform: translateX(-5px);
+  pointer-events: none;
+}
+
+.cm-md-rail.cm-md-rail-shown,
+.cm-md-rail:focus-within {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+/* Badges and dots are ringed in whatever lies behind the rail. */
+.cm-editor:has(> .cm-md-rail-panel-open) > .cm-md-rail {
+  --rail-ring: var(--vscode-sideBar-background, #f9f9fa);
+}
+
+.cm-md-rail-sep {
+  display: block;
+  flex: none;
+  width: 4px;
+  height: 4px;
+  margin: 3px 0;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--rail-fg) 14%, transparent);
+}
+
+.cm-md-rail-btn {
+  position: relative;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  background: none;
+  color: var(--rail-dim);
+  cursor: pointer;
+}
+
+.cm-md-rail-btn:hover {
+  background: color-mix(in srgb, var(--rail-fg) 6.5%, transparent);
+  color: var(--rail-fg);
+}
+
+.cm-md-rail-btn.cm-md-rail-btn-on {
+  background: color-mix(in srgb, var(--rail-accent) 11%, transparent);
+  color: var(--rail-accent);
+}
+
+.cm-md-rail-btn.cm-md-rail-btn-off {
+  background: none;
+  color: color-mix(in srgb, var(--rail-fg) 26%, transparent);
+  cursor: default;
+}
+
+.cm-md-rail-btn:focus-visible,
+.cm-md-rail-icon-btn:focus-visible,
+.cm-md-rail-seg button:focus-visible,
+.cm-md-font-tile:focus-visible,
+.cm-md-rail-toast-action:focus-visible {
+  outline: 2px solid var(--vscode-focusBorder, #0969da);
+  outline-offset: 1px;
+}
+
+.cm-md-rail-ico {
+  display: grid;
+  place-items: center;
+}
+
+.cm-md-rail-ico svg {
+  display: block;
+  width: 19px;
+  height: 19px;
+}
+
+.cm-md-rail-badge {
+  position: absolute;
+  top: 1px;
+  right: -1px;
+  box-sizing: border-box;
+  min-width: 15px;
+  height: 15px;
+  padding: 0 4px;
+  border-radius: 8px;
+  background: var(--rail-violet);
+  box-shadow: 0 0 0 1.5px var(--rail-ring);
+  color: #ffffff;
+  font: 650 9.5px/15px var(--rail-font);
+  text-align: center;
+  pointer-events: none;
+}
+
+.cm-md-rail-dot {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--rail-accent);
+  box-shadow: 0 0 0 1.5px var(--rail-ring);
+  pointer-events: none;
+}
+
+.cm-md-rail-badge[hidden],
+.cm-md-rail-dot[hidden] {
+  display: none;
+}
+
+/* pulse(): the press, and a ring that spreads from the button. */
+.cm-md-rail-btn.cm-md-rail-press::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.cm-md-rail-tip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 70;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: rgba(28, 30, 34, 0.93);
+  color: #ffffff;
+  font: 500 12px/1 var(--rail-font);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(-3px);
+}
+
+.cm-md-rail-tip.cm-md-rail-tip-shown {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.cm-md-rail-tip-note {
+  margin-left: 8px;
+  opacity: 0.58;
+  letter-spacing: 0.04em;
+}
+
+/* ----- The panel ----- */
+.cm-md-rail-panel {
+  position: absolute;
+  inset: 0 auto 0 0;
+  z-index: 25;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: calc(58px + 264px);
+  padding-left: 58px;
+  background: var(--rail-panel);
+  box-shadow: inset -1px 0 0 var(--rail-hair);
+  color: var(--rail-fg);
+  font-size: 13px;
+}
+
+.cm-md-rail-panel[hidden] {
+  display: none;
+}
+
+.cm-md-rail-panel.cm-md-rail-panel-overlay {
+  box-shadow:
+    inset -1px 0 0 var(--rail-hair),
+    18px 0 40px -12px rgba(0, 0, 0, 0.18);
+}
+
+/* Beside the document the panel takes its room, never covering the text. */
+.cm-editor:has(> .cm-md-rail-panel-inline) {
+  padding-left: calc(58px + 264px);
+}
+
+.cm-md-rail-panel-head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 8px 0 14px;
+}
+
+.cm-md-rail-panel-title {
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.cm-md-rail-panel-extra {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2px;
+}
+
+.cm-md-rail-panel-body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+  padding-bottom: 16px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.cm-md-rail-icon-btn {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: color-mix(in srgb, var(--rail-fg) 48%, transparent);
+  cursor: pointer;
+}
+
+.cm-md-rail-icon-btn:hover {
+  background: color-mix(in srgb, var(--rail-fg) 6%, transparent);
+  color: var(--rail-fg);
+}
+
+.cm-md-rail-icon-btn svg {
+  width: 17px;
+  height: 17px;
+}
+
+.cm-md-rail-empty {
+  margin: 0;
+  padding: 40px 16px;
+  color: var(--rail-faint);
+  font-size: 12.5px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.cm-md-rail-empty small {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+}
+
+/* A segmented control: the Comments panel's Open / Resolved tabs. */
+.cm-md-rail-seg {
+  display: flex;
+  padding: 2px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--rail-fg) 7%, transparent);
+}
+
+.cm-md-rail-seg button {
+  flex: 1;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: color-mix(in srgb, var(--rail-fg) 78%, transparent);
+  font: 12px/1.4 var(--rail-font);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.cm-md-rail-seg button[aria-selected='true'] {
+  background: var(--rail-surface);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.14);
+  color: var(--rail-fg);
+  font-weight: 560;
+}
+
+/* The Contents outline, hosted in the panel. */
+.cm-md-rail-panel .cm-md-toc-panel {
+  padding: 0 10px;
+}
+
+/* A find bar beside an open panel docks in the reading pane, as it does
+   beside the Contents column. */
+.cm-editor:has(> .cm-md-rail-panel-inline) .cm-panels.cm-panels-top {
+  position: sticky;
+  padding: 0;
+  pointer-events: auto;
+}
+
+.cm-editor:has(> .cm-md-rail-panel-inline) .cm-md-find {
+  width: 100%;
+  border-width: 0 0 1px;
+  border-radius: 0;
+  box-shadow: none;
+  animation: none;
+}
+
+/* The word count pill and toasts keep to the reading pane. */
+.cm-editor:has(> .cm-md-rail-panel-open) > .cm-md-wordcount {
+  left: calc(58px + 264px + 14px);
+}
+
+.cm-editor:has(> .cm-md-rail-panel-inline) > .cm-md-rail-toast {
+  left: calc(50% + (58px + 264px) / 2);
+}
+
+/* ----- Comments panel ----- */
+.cm-md-cpanel-tabs {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  flex: none;
+  padding: 0 14px 10px;
+  background: var(--rail-panel);
+}
+
+.cm-md-cpanel-cards[aria-pressed='true'] {
+  color: var(--rail-violet);
+}
+
+.cm-md-cpanel-item {
+  margin: 0 8px 6px;
+  padding: 10px 12px 11px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.cm-md-cpanel-item:hover {
+  background: color-mix(in srgb, var(--rail-fg) 3.5%, transparent);
+}
+
+.cm-md-cpanel-item.cm-md-cpanel-item-on {
+  border-color: var(--rail-hair);
+  background: var(--rail-surface);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+}
+
+.cm-md-cpanel-item:focus {
+  outline: none;
+}
+
+.cm-md-cpanel-item:focus-visible {
+  outline: 2px solid var(--vscode-focusBorder, #0969da);
+  outline-offset: -2px;
+}
+
+.cm-md-cpanel-quote {
+  display: -webkit-box;
+  margin: 0 0 8px;
+  padding-left: 8px;
+  overflow: hidden;
+  border-left: 2.5px solid var(--rail-violet);
+  color: var(--rail-dim);
+  font-size: 12px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.cm-md-cpanel-item-resolved .cm-md-cpanel-quote,
+.cm-md-cpanel-quote.cm-md-cpanel-quote-gone {
+  border-left-color: color-mix(in srgb, var(--rail-fg) 25%, transparent);
+}
+
+.cm-md-cpanel-quote-gone {
+  font-style: italic;
+}
+
+.cm-md-cpanel-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.cm-md-cpanel-head .cm-md-comment-avatar {
+  width: 18px;
+  height: 18px;
+  font-size: 9px;
+}
+
+.cm-md-cpanel-head .cm-md-comment-avatar svg {
+  width: 12px;
+  height: 12px;
+}
+
+.cm-md-cpanel-author {
+  overflow: hidden;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cm-md-cpanel-time {
+  flex: none;
+  color: var(--rail-faint);
+  font-size: 11.5px;
+}
+
+.cm-md-cpanel-new {
+  flex: none;
+  padding: 1px 6px;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--rail-violet) 12%, transparent);
+  color: var(--rail-violet);
+  font-size: 10.5px;
+  font-weight: 650;
+}
+
+.cm-md-cpanel-text {
+  display: -webkit-box;
+  margin: 3px 0 0 25px;
+  overflow: hidden;
+  font-size: 13px;
+  line-height: 1.42;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.cm-md-cpanel-replies {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 5px 0 0 25px;
+  color: var(--rail-dim);
+  font-size: 11.5px;
+  font-weight: 550;
+}
+
+.cm-md-cpanel-faces {
+  display: flex;
+}
+
+.cm-md-cpanel-faces .cm-md-comment-avatar {
+  width: 15px;
+  height: 15px;
+  box-shadow: 0 0 0 1.5px var(--rail-panel);
+  font-size: 8px;
+}
+
+.cm-md-cpanel-item-on .cm-md-cpanel-faces .cm-md-comment-avatar {
+  box-shadow: 0 0 0 1.5px var(--rail-surface);
+}
+
+.cm-md-cpanel-faces .cm-md-comment-avatar svg {
+  width: 10px;
+  height: 10px;
+}
+
+.cm-md-cpanel-faces .cm-md-comment-avatar + .cm-md-comment-avatar {
+  margin-left: -4px;
+}
+
+/* ----- Popovers, the font picker and toasts ----- */
+.cm-md-rail-pop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 60;
+  box-sizing: border-box;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--rail-surface);
+  box-shadow:
+    0 0 0 0.5px rgba(0, 0, 0, 0.16),
+    0 12px 36px rgba(0, 0, 0, 0.16),
+    0 2px 6px rgba(0, 0, 0, 0.06);
+  color: var(--rail-fg);
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+/* The arrow pointing at its button. */
+.cm-md-rail-pop::before {
+  content: '';
+  position: absolute;
+  top: var(--cm-md-rail-arrow, 18px);
+  left: -5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 0 0 0 2px;
+  background: var(--rail-surface);
+  box-shadow: -0.5px 0.5px 0 rgba(0, 0, 0, 0.12);
+  transform: rotate(45deg);
+}
+
+.cm-md-font-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0 2px 10px;
+}
+
+.cm-md-font-head b {
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.cm-md-font-head span {
+  color: var(--rail-faint);
+  font-size: 11.5px;
+}
+
+/* Tiles as wide as their names (the popover sizes to them), so no name is
+   ever clipped. */
+.cm-md-font-tiles {
+  display: flex;
+  gap: 6px;
+}
+
+.cm-md-font-tile {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  min-width: 64px;
+  padding: 10px 10px 8px;
+  border: 1px solid var(--rail-hair);
+  border-radius: 10px;
+  background: var(--rail-surface);
+  color: var(--rail-fg);
+  font: inherit;
+  cursor: pointer;
+}
+
+.cm-md-font-tile:hover {
+  border-color: color-mix(in srgb, var(--rail-fg) 17%, transparent);
+}
+
+.cm-md-font-tile.cm-md-font-tile-on {
+  border-color: var(--rail-accent);
+  box-shadow: 0 0 0 1px var(--rail-accent);
+}
+
+.cm-md-font-aa {
+  font-size: 27px;
+  line-height: 1;
+}
+
+.cm-md-font-name {
+  color: var(--rail-dim);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.cm-md-font-tile-on .cm-md-font-name {
+  color: var(--rail-accent);
+  font-weight: 600;
+}
+
+/* Each tile's "Aa" in its own font. Hosts define the --marker-font-* families
+   (macos/index.html bundles Anthropic Sans). */
+.cm-md-font-tile-system .cm-md-font-aa {
+  font-family: var(--marker-font-system, var(--vscode-font-family, -apple-system, BlinkMacSystemFont, sans-serif));
+}
+
+.cm-md-font-tile-serif .cm-md-font-aa,
+.cm-editor.cm-md-font-serif .cm-content {
+  font-family: var(--marker-font-serif, ui-serif, 'New York', 'Iowan Old Style', Georgia, serif);
+}
+
+.cm-md-font-tile-anthropic .cm-md-font-aa,
+.cm-editor.cm-md-font-anthropic .cm-content {
+  font-family: var(--marker-font-anthropic, 'Anthropic Sans', -apple-system, BlinkMacSystemFont, sans-serif);
+}
+
+/* List bullets keep the system font's glyphs: the bullet slots in lists.ts and
+   above are sized for them (Anthropic Sans draws • larger and heavier). */
+.cm-editor.cm-md-font-serif .cm-md-bullet-glyph,
+.cm-editor.cm-md-font-anthropic .cm-md-bullet-glyph {
+  font-family: var(--marker-font-system, -apple-system, BlinkMacSystemFont, sans-serif);
+}
+
+/* Source view (source-view.ts): the raw file in the code font, the changes
+   view's Source look, in the same centred column so nothing moves sideways.
+   In em, so Command+Option+Plus/Minus still sizes it. */
+.cm-editor.cm-md-source .cm-content {
+  font-family: var(--code-font-family, 'SF Mono', ui-monospace, Menlo, monospace);
+  font-size: 0.8em;
+  line-height: 1.75;
+  color: #24292f;
+}
+
+/* Also in the changes view's Source layout. */
+.cm-editor .cm-md-source-frontmatter,
+.cm-editor .cm-md-source-frontmatter * {
+  font-weight: 400;
+  color: #57606a;
+}
+
+.cm-md-rail-toast {
+  position: absolute;
+  bottom: 22px;
+  left: 50%;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 8px 8px 14px;
+  border-radius: 10px;
+  background: #24292f;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+  color: #ffffff;
+  font-size: 13px;
+  white-space: nowrap;
+  transform: translate(-50%, 0);
+  visibility: hidden;
+}
+
+.cm-md-rail-toast.cm-md-rail-toast-solo {
+  padding-right: 14px;
+}
+
+.cm-md-rail-toast.cm-md-rail-toast-shown {
+  visibility: visible;
+}
+
+.cm-md-rail-toast-action {
+  padding: 4px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  font: 600 12.5px var(--rail-font);
+  cursor: pointer;
+}
+
+.cm-md-rail-toast-action:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+/* ----- Motion -----
+   Opacity snaps on and only transforms ease in, so nothing is left invisible
+   where animations are throttled (see the find bar's note). */
+@media (prefers-reduced-motion: no-preference) {
+  .cm-md-rail {
+    transition: opacity 300ms ease-in, transform 300ms ease-in;
+  }
+
+  .cm-md-rail.cm-md-rail-shown,
+  .cm-md-rail:focus-within {
+    transition: transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .cm-md-rail-btn,
+  .cm-md-rail-icon-btn {
+    transition: background-color 120ms ease-out, color 120ms ease-out;
+  }
+
+  .cm-md-rail-tip {
+    transition: opacity 100ms ease-in, transform 120ms ease-in, visibility 0s linear 100ms;
+  }
+
+  .cm-md-rail-tip.cm-md-rail-tip-shown {
+    transition: transform 120ms ease-out;
+  }
+
+  .cm-md-rail-panel.cm-md-rail-panel-open {
+    animation: cm-md-rail-panel-in 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .cm-md-rail-pop {
+    animation: cm-md-rail-pop-in 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .cm-md-rail-btn.cm-md-rail-press .cm-md-rail-ico {
+    animation: cm-md-rail-press 520ms cubic-bezier(0.3, 0.7, 0.3, 1);
+  }
+
+  .cm-md-rail-btn.cm-md-rail-press::after {
+    animation: cm-md-rail-ring 700ms ease-out;
+  }
+
+  .cm-md-rail-toast.cm-md-rail-toast-shown {
+    animation: cm-md-rail-toast-in 250ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .cm-md-font-tile {
+    transition: border-color 120ms ease-out, box-shadow 120ms ease-out;
+  }
+
+  .cm-md-cpanel-item {
+    transition: background-color 120ms ease-out;
+  }
+}
+
+@keyframes cm-md-rail-panel-in {
+  from {
+    transform: translateX(-10px);
+  }
+}
+
+@keyframes cm-md-rail-pop-in {
+  from {
+    transform: translateX(-4px) scale(0.98);
+  }
+}
+
+@keyframes cm-md-rail-press {
+  from {
+    transform: translateX(-12px);
+  }
+  30% {
+    transform: translateY(2.5px) scale(0.82);
+  }
+  62% {
+    transform: scale(1.1);
+  }
+}
+
+@keyframes cm-md-rail-ring {
+  from {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--rail-accent) 50%, transparent);
+  }
+  to {
+    box-shadow: 0 0 0 13px color-mix(in srgb, var(--rail-accent) 0%, transparent);
+  }
+}
+
+@keyframes cm-md-rail-toast-in {
+  from {
+    transform: translate(-50%, 14px);
+  }
+}
+
+/* ----- Change and conflict marks -----
+   Line marks drawn behind the text (change-marks.ts): a quiet wash and a
+   straight 2.5px margin mark over the text column, 4px corners on the right.
+   Changes an external writer made are in the link blue; conflicts a host
+   flags are amber, a shade apart from find and ==highlight==. Hosts restyle
+   them with
+   --marker-change-bg/-mark and --marker-conflict-bg/-mark; the *-default
+   variables are the fallbacks. */
+.cm-editor {
+  --marker-change-bg-default: rgba(9, 105, 218, 0.08);
+  --marker-change-mark-default: #0969da;
+  --marker-conflict-bg-default: rgba(191, 135, 0, 0.14);
+  --marker-conflict-mark-default: #bf8700;
+}
+
+@media (prefers-color-scheme: dark) {
+  .cm-editor {
+    --marker-change-bg-default: rgba(88, 166, 255, 0.13);
+    --marker-change-mark-default: #58a6ff;
+    --marker-conflict-bg-default: rgba(210, 153, 34, 0.17);
+    --marker-conflict-mark-default: #d29922;
+  }
+}
+
+.cm-md-change-layer {
+  pointer-events: none;
+}
+
+.cm-md-change-layer .cm-md-change {
+  --mark-wash: var(--marker-change-bg, var(--marker-change-bg-default));
+  --mark-line: var(--marker-change-mark, var(--marker-change-mark-default));
+}
+
+.cm-md-change-layer .cm-md-conflict {
+  --mark-wash: var(--marker-conflict-bg, var(--marker-conflict-bg-default));
+  --mark-line: var(--marker-conflict-mark, var(--marker-conflict-mark-default));
+}
+
+.cm-md-change-layer .cm-md-mark {
+  background: var(--mark-wash);
+  box-shadow: inset 2.5px 0 0 var(--mark-line);
+  /* Square on the left so the margin mark is a straight bar. */
+  border-radius: 0 4px 4px 0;
+}
+
+/* Lines removed with nothing in their place: a bar between the neighbours. */
+.cm-md-change-layer .cm-md-mark-deletion {
+  background: var(--mark-line);
+  box-shadow: none;
+  border-radius: 1.5px;
+  opacity: 0.55;
+}
+
+/* Next change / scroll to a mark: a ring that settles. The resting state
+   stays visible. */
+.cm-md-change-layer .cm-md-mark-flash {
+  box-shadow: inset 2.5px 0 0 var(--mark-line), 0 0 0 2px var(--mark-line);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cm-md-change-layer .cm-md-mark-flash {
+    animation: cm-md-mark-flash 0.9s ease-out forwards;
+  }
+}
+
+@keyframes cm-md-mark-flash {
+  from {
+    box-shadow: inset 2.5px 0 0 var(--mark-line), 0 0 0 3px var(--mark-line);
+  }
+  to {
+    box-shadow: inset 2.5px 0 0 var(--mark-line), 0 0 0 0 transparent;
+  }
+}
+
+/* Read-only editors offer no structural table controls. */
+.cm-md-readonly .cm-md-table-add-row,
+.cm-md-readonly .cm-md-table-add-col {
+  display: none;
+}
+
+/* ===== Comments (comments/) =====
+   Commented text gets a violet wash, clear of ==highlight== and find (yellow,
+   amber), change marks and links (blue) and conflict marks (amber). Wide
+   editors reserve a margin for the cards; narrow ones a strip for the marks.
+   Hosts restyle with --marker-comment-bg/-bg-active/-mark. */
+.cm-editor {
+  --marker-comment-bg-default: rgba(130, 80, 223, 0.12);
+  --marker-comment-bg-hover-default: rgba(130, 80, 223, 0.19);
+  --marker-comment-bg-active-default: rgba(130, 80, 223, 0.25);
+  --marker-comment-mark-default: #8250df;
+  --cm-md-comment-bg: var(--marker-comment-bg, var(--marker-comment-bg-default));
+  --cm-md-comment-bg-hover: var(--marker-comment-bg-hover, var(--marker-comment-bg-hover-default));
+  --cm-md-comment-bg-active: var(--marker-comment-bg-active, var(--marker-comment-bg-active-default));
+  --cm-md-comment-mark: var(--marker-comment-mark, var(--marker-comment-mark-default));
+  --cm-md-comment-fg: var(--vscode-editor-foreground, #1e1e1e);
+  --cm-md-comment-surface: var(--vscode-editorWidget-background, var(--vscode-editor-background, #ffffff));
+  --cm-md-comment-accent: var(--vscode-button-background, #0969da);
+  --cm-md-comment-accent-fg: var(--vscode-button-foreground, #ffffff);
+}
+
+@media (prefers-color-scheme: dark) {
+  .cm-editor {
+    --marker-comment-bg-default: rgba(163, 113, 247, 0.18);
+    --marker-comment-bg-hover-default: rgba(163, 113, 247, 0.26);
+    --marker-comment-bg-active-default: rgba(163, 113, 247, 0.34);
+    --marker-comment-mark-default: #a371f7;
+  }
+}
+
+.cm-md-comment {
+  background: var(--cm-md-comment-bg);
+  border-radius: 2px;
+  transition: background-color 150ms ease-out, box-shadow 150ms ease-out;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.cm-md-comment.cm-md-comment-hover {
+  background: var(--cm-md-comment-bg-hover);
+}
+
+.cm-md-comment-active,
+.cm-md-comment-draft {
+  background: var(--cm-md-comment-bg-active);
+  box-shadow: inset 0 -2px 0 var(--cm-md-comment-mark);
+}
+
+/* A resolved thread shown again: a dotted underline, no wash. */
+.cm-md-comment-resolved:not(.cm-md-comment-active) {
+  background: none;
+  box-shadow: none;
+  background-image: linear-gradient(to right, color-mix(in srgb, var(--cm-md-comment-fg) 40%, transparent) 50%, transparent 50%);
+  background-size: 4px 1.5px;
+  background-repeat: repeat-x;
+  background-position: 0 100%;
+}
+
+/* Equal gutters keep the document centred, not centred in the space left by
+   the cards. Override the rail's smaller inline gutter without reaching any
+   nested editors. Narrow windows use compact marks instead of squeezing text. */
+.cm-editor:has(> .cm-md-comments-margin) > .cm-scroller {
+  padding-left: 320px !important;
+  padding-right: 320px;
+}
+
+.cm-editor:has(> .cm-md-comments-compact) > .cm-scroller {
+  padding-left: 54px !important;
+  padding-right: 54px;
+}
+
+/* A commented table, code block, equation or diagram: a bar in the margin
+   beside it (a text wash cannot paint over those widgets). */
+.cm-md-comment-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--cm-md-comment-mark) 45%, transparent);
+  cursor: pointer;
+  transition: background-color 150ms ease-out, box-shadow 150ms ease-out;
+}
+
+.cm-md-comment-bar.cm-md-comment-bar-hover {
+  background: color-mix(in srgb, var(--cm-md-comment-mark) 70%, transparent);
+}
+
+.cm-md-comment-bar.cm-md-comment-bar-on {
+  background: var(--cm-md-comment-mark);
+  box-shadow: 0 0 0 3px var(--cm-md-comment-bg-active);
+}
+
+.cm-md-comment-bar.cm-md-comment-bar-resolved:not(.cm-md-comment-bar-on) {
+  background: color-mix(in srgb, var(--cm-md-comment-fg) 25%, transparent);
+}
+
+.cm-md-comments-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  z-index: 6;
+  font-family: var(--vscode-font-family, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--cm-md-comment-fg);
+}
+
+.cm-md-comment-card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  box-sizing: border-box;
+  width: 284px;
+  padding: 10px 12px 12px;
+  border: 1px solid color-mix(in srgb, var(--cm-md-comment-fg) 10%, transparent);
+  border-radius: 10px;
+  background: var(--cm-md-comment-surface);
+  color: var(--cm-md-comment-fg);
+  cursor: pointer;
+  transition:
+    transform 340ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 200ms ease-out,
+    border-color 200ms ease-out;
+}
+
+.cm-md-comment-card.cm-md-comment-enter {
+  transition: none;
+}
+
+.cm-md-comment-card:hover,
+.cm-md-comment-card.cm-md-comment-card-hover {
+  border-color: color-mix(in srgb, var(--cm-md-comment-mark) 38%, transparent);
+}
+
+.cm-md-comment-card-on {
+  z-index: 2;
+  cursor: default;
+  border-color: color-mix(in srgb, var(--cm-md-comment-fg) 6%, transparent);
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.11),
+    0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+.cm-md-comment-card-resolved {
+  background: color-mix(in srgb, var(--cm-md-comment-surface) 96%, var(--cm-md-comment-fg));
+}
+
+/* Narrow editors: the open thread hangs under its text, pointing at it. */
+.cm-md-comment-card-pop {
+  z-index: 3;
+  box-shadow:
+    0 14px 36px rgba(0, 0, 0, 0.14),
+    0 2px 6px rgba(0, 0, 0, 0.07);
+}
+
+.cm-md-comment-card-pop::before {
+  content: '';
+  position: absolute;
+  top: -7px;
+  left: var(--cm-md-comment-caret, 24px);
+  width: 12px;
+  height: 12px;
+  background: var(--cm-md-comment-surface);
+  border-left: 1px solid color-mix(in srgb, var(--cm-md-comment-fg) 10%, transparent);
+  border-top: 1px solid color-mix(in srgb, var(--cm-md-comment-fg) 10%, transparent);
+  border-radius: 2px 0 0 0;
+  transform: rotate(45deg);
+}
+
+.cm-md-comment-entry + .cm-md-comment-entry {
+  margin-top: 12px;
+}
+
+.cm-md-comment-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 26px;
+}
+
+.cm-md-comment-avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 650;
+}
+
+.cm-md-comment-avatar-claude {
+  background: #d97757;
+}
+
+.cm-md-comment-avatar svg {
+  width: 15px;
+  height: 15px;
+}
+
+.cm-md-comment-author {
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cm-md-comment-time {
+  color: color-mix(in srgb, var(--cm-md-comment-fg) 45%, transparent);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.cm-md-comment-new {
+  padding: 0 6px;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--cm-md-comment-mark) 14%, transparent);
+  color: var(--cm-md-comment-mark);
+  font-size: 11px;
+  font-weight: 650;
+  line-height: 17px;
+}
+
+.cm-md-comment-actions {
+  display: flex;
+  gap: 1px;
+  margin: 0 -5px 0 auto;
+  visibility: hidden;
+}
+
+.cm-md-comment-card:hover .cm-md-comment-actions,
+.cm-md-comment-actions.cm-md-comment-actions-shown,
+.cm-md-comment-actions:focus-within {
+  visibility: visible;
+}
+
+.cm-md-comment-icon {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: color-mix(in srgb, var(--cm-md-comment-fg) 55%, transparent);
+  cursor: pointer;
+}
+
+.cm-md-comment-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.cm-md-comment-icon:hover {
+  background: color-mix(in srgb, var(--cm-md-comment-fg) 7%, transparent);
+  color: var(--cm-md-comment-fg);
+}
+
+.cm-md-comment-resolve:hover {
+  background: color-mix(in srgb, var(--vscode-testing-iconPassed, #1a7f37) 12%, transparent);
+  color: var(--vscode-testing-iconPassed, #1a7f37);
+}
+
+.cm-md-cpanel-text,
+.cm-md-cpanel-quote,
+.cm-md-comment-text {
+  -webkit-user-select: text;
+  user-select: text;
+  cursor: text;
+}
+
+/* These take focus only to keep native copy on the selected text, not as controls. */
+.cm-md-comment-text:focus,
+.cm-md-cpanel-text:focus,
+.cm-md-cpanel-quote:focus,
+.cm-md-chg-del[tabindex]:focus,
+.cm-md-chg-delblock[tabindex]:focus {
+  outline: none;
+}
+
+.cm-md-comment-text {
+  margin: 2px 0 0 32px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.cm-md-comment-card:not(.cm-md-comment-card-on) .cm-md-comment-text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+
+.cm-md-comment-replies {
+  margin: 6px 0 0 32px;
+  color: color-mix(in srgb, var(--cm-md-comment-fg) 55%, transparent);
+  font-size: 12.5px;
+  font-weight: 550;
+}
+
+.cm-md-comment-replies.cm-md-comment-replies-new {
+  color: var(--cm-md-comment-mark);
+  font-weight: 650;
+}
+
+.cm-md-comment-detached {
+  margin: 0 0 8px;
+  padding: 0 0 0 8px;
+  border-left: 2.5px solid color-mix(in srgb, var(--cm-md-comment-fg) 25%, transparent);
+  color: color-mix(in srgb, var(--cm-md-comment-fg) 55%, transparent);
+  font-size: 12.5px;
+}
+
+.cm-md-comment-resolved-tag {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0 0 6px;
+  color: var(--vscode-testing-iconPassed, #1a7f37);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.cm-md-comment-resolved-tag svg {
+  width: 14px;
+  height: 14px;
+}
+
+.cm-md-comment-link {
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--vscode-textLink-foreground, #0969da);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cm-md-comment-reply,
+.cm-md-comment-compose {
+  margin-top: 12px;
+}
+
+.cm-md-comment-compose {
+  margin-top: 8px;
+}
+
+.cm-md-comment-edit {
+  margin: 6px 0 0 32px;
+}
+
+.cm-md-comment-card textarea {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 34px;
+  padding: 6px 12px;
+  overflow: hidden;
+  resize: none;
+  border: 1px solid color-mix(in srgb, var(--cm-md-comment-fg) 17%, transparent);
+  border-radius: 17px;
+  outline: none;
+  background: var(--vscode-input-background, var(--cm-md-comment-surface));
+  color: var(--vscode-input-foreground, var(--cm-md-comment-fg));
+  font: 14px/1.45 var(--vscode-font-family, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
+  transition: border-color 150ms ease-out, box-shadow 150ms ease-out;
+}
+
+.cm-md-comment-compose textarea {
+  min-height: 62px;
+}
+
+.cm-md-comment-typing textarea,
+.cm-md-comment-compose textarea,
+.cm-md-comment-edit textarea {
+  border-radius: 9px;
+}
+
+.cm-md-comment-card textarea:focus {
+  border-color: var(--vscode-focusBorder, #0969da);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--vscode-focusBorder, #0969da) 14%, transparent);
+}
+
+.cm-md-comment-buttons {
+  display: none;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.cm-md-comment-typing .cm-md-comment-buttons,
+.cm-md-comment-buttons.cm-md-comment-buttons-shown {
+  display: flex;
+}
+
+.cm-md-comment-btn {
+  height: 30px;
+  padding: 0 14px;
+  border: 1px solid color-mix(in srgb, var(--cm-md-comment-fg) 17%, transparent);
+  border-radius: 99px;
+  background: var(--cm-md-comment-surface);
+  color: var(--cm-md-comment-fg);
+  font: 560 13px var(--vscode-font-family, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
+  cursor: pointer;
+}
+
+.cm-md-comment-btn:hover {
+  background: color-mix(in srgb, var(--cm-md-comment-surface) 94%, var(--cm-md-comment-fg));
+}
+
+.cm-md-comment-btn-primary {
+  border-color: var(--cm-md-comment-accent);
+  background: var(--cm-md-comment-accent);
+  color: var(--cm-md-comment-accent-fg);
+}
+
+.cm-md-comment-btn-primary:hover {
+  background: color-mix(in srgb, var(--cm-md-comment-accent) 90%, #000000);
+}
+
+.cm-md-comment-btn-primary:disabled {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--cm-md-comment-fg) 7%, transparent);
+  color: color-mix(in srgb, var(--cm-md-comment-fg) 32%, transparent);
+  cursor: default;
+}
+
+.cm-md-comment-btn:focus-visible,
+.cm-md-comment-icon:focus-visible,
+.cm-md-comment-mark:focus-visible,
+.cm-md-comments-pill:focus-visible {
+  outline: 2px solid var(--vscode-focusBorder, #0969da);
+  outline-offset: 2px;
+}
+
+/* Narrow editors: one mark per commented line, at the right of the text. */
+.cm-md-comment-mark {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  box-sizing: border-box;
+  height: 26px;
+  min-width: 26px;
+  padding: 0 7px 0 6px;
+  border: 1px solid color-mix(in srgb, var(--cm-md-comment-fg) 10%, transparent);
+  border-radius: 13px;
+  background: var(--cm-md-comment-surface);
+  color: var(--cm-md-comment-mark);
+  font: 650 12px var(--vscode-font-family, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
+  cursor: pointer;
+  transition: background-color 150ms ease-out, color 150ms ease-out, border-color 150ms ease-out;
+}
+
+.cm-md-comment-mark svg {
+  width: 15px;
+  height: 15px;
+}
+
+.cm-md-comment-mark:hover,
+.cm-md-comment-mark.cm-md-comment-mark-hover {
+  border-color: color-mix(in srgb, var(--cm-md-comment-mark) 38%, transparent);
+}
+
+.cm-md-comment-mark.cm-md-comment-mark-on {
+  border-color: var(--cm-md-comment-mark);
+  background: var(--cm-md-comment-mark);
+  color: #ffffff;
+}
+
+.cm-md-comment-mark-resolved:not(.cm-md-comment-mark-on) {
+  color: color-mix(in srgb, var(--cm-md-comment-fg) 40%, transparent);
+}
+
+.cm-md-comment-mark-new::after {
+  content: '';
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: 8px;
+  height: 8px;
+  border: 2px solid var(--cm-md-comment-surface);
+  border-radius: 50%;
+  background: var(--cm-md-comment-mark);
+}
+
+/* The comment count, top right; its menu shows resolved threads again. */
+.cm-md-comments-host {
+  position: absolute;
+  top: 12px;
+  right: 18px;
+  z-index: 20;
+}
+
+.cm-md-comments-pill {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  box-sizing: border-box;
+  height: 30px;
+  padding: 0 11px 0 9px;
+  border: 1px solid color-mix(in srgb, var(--cm-md-comment-fg) 10%, transparent);
+  border-radius: 15px;
+  background: color-mix(in srgb, var(--cm-md-comment-surface) 92%, transparent);
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+  backdrop-filter: saturate(180%) blur(14px);
+  color: color-mix(in srgb, var(--cm-md-comment-fg) 80%, transparent);
+  font: 600 12.5px var(--vscode-font-family, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
+  cursor: pointer;
+}
+
+.cm-md-comments-pill[hidden] {
+  display: none;
+}
+
+.cm-md-comments-pill svg {
+  width: 16px;
+  height: 16px;
+  color: var(--cm-md-comment-mark);
+}
+
+.cm-md-comments-pill:hover {
+  border-color: color-mix(in srgb, var(--cm-md-comment-fg) 18%, transparent);
+}
+
+.cm-md-comments-pill.cm-md-comments-pill-on {
+  border-color: var(--cm-md-comment-mark);
+  background: var(--cm-md-comment-mark);
+  color: #ffffff;
+}
+
+.cm-md-comments-pill.cm-md-comments-pill-on svg {
+  color: #ffffff;
+}
+
+/* The find bar takes the top right while it is open. */
+.cm-editor:has(.cm-md-find) > .cm-md-comments-host {
+  display: none;
+}
+
+.cm-md-comments-menu {
+  position: absolute;
+  z-index: 40;
+  box-sizing: border-box;
+  min-width: 180px;
+  padding: 5px;
+  border-radius: 9px;
+  background: var(--cm-md-comment-surface);
+  box-shadow:
+    0 0 0 0.5px color-mix(in srgb, var(--cm-md-comment-fg) 20%, transparent),
+    0 10px 28px rgba(0, 0, 0, 0.16);
+  color: var(--cm-md-comment-fg);
+  font: 13px var(--vscode-font-family, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
+}
+
+.cm-md-comments-menu button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 6px 9px;
+  border: 0;
+  border-radius: 5px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.cm-md-comments-menu button:hover,
+.cm-md-comments-menu button:focus-visible {
+  outline: none;
+  background: var(--cm-md-comment-accent);
+  color: var(--cm-md-comment-accent-fg);
+}
+
+.cm-md-comments-menu .cm-md-comments-menu-danger {
+  color: var(--vscode-errorForeground, #cf222e);
+}
+
+.cm-md-comments-menu-tick {
+  display: inline-block;
+  width: 14px;
+}
+
+.cm-md-comments-menu-key {
+  margin-left: auto;
+  padding-left: 16px;
+  opacity: 0.55;
+  font-size: 12px;
+}
+
+.cm-md-comments-menu-sep {
+  margin: 4px 2px;
+  border-top: 1px solid color-mix(in srgb, var(--cm-md-comment-fg) 10%, transparent);
+}
+
+.cm-md-comments-toast {
+  position: absolute;
+  bottom: 22px;
+  left: 50%;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 8px 8px 14px;
+  border-radius: 10px;
+  background: #24292f;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+  color: #ffffff;
+  font: 13px var(--vscode-font-family, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
+  white-space: nowrap;
+  transform: translate(-50%, 0);
+  visibility: hidden;
+}
+
+.cm-md-comments-toast.cm-md-comments-toast-shown {
+  visibility: visible;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cm-md-comments-toast.cm-md-comments-toast-shown {
+    animation: cm-md-comment-toast 250ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+}
+
+@keyframes cm-md-comment-toast {
+  from {
+    transform: translate(-50%, 14px);
+  }
+}
+
+.cm-md-comments-toast button {
+  padding: 4px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  font: 600 12.5px var(--vscode-font-family, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
+  cursor: pointer;
+}
+
+.cm-md-comments-toast button:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+/* =====================================================================
+   CHANGES: the changes view (src/webview/changes/). Approved mockup:
+   docs/mockups/2026-10-31-rail/ (2026-10-31). Deletions struck red,
+   insertions green, a face in the margin for who made each change.
+   Motion only under prefers-reduced-motion: no-preference (the word count
+   owns the last `reduce` block in this file).
+   ===================================================================== */
+
+.cm-md-chg-bar,
+.cm-md-chg-cbar,
+.cm-md-chg-tl,
+.cm-md-chg-note,
+.cm-md-chg-side-head {
+  --chg-ink: #1e1e1e;
+  --chg-ink2: #3a3f45;
+  --chg-dim: rgba(0, 0, 0, 0.54);
+  --chg-faint: rgba(0, 0, 0, 0.38);
+  --chg-hair: rgba(0, 0, 0, 0.1);
+  --chg-accent: #0969da;
+  font-family: var(--vscode-font-family, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
+}
+
+/* The bar docks across the top, even where the find bar floats. */
+.cm-editor .cm-panels.cm-panels-top:has(> .cm-md-chg-bar) {
+  position: sticky;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  pointer-events: auto;
+  background: transparent;
+  border-bottom: none;
+}
+
+.cm-editor .cm-panels.cm-panels-top:has(> .cm-md-chg-bar) .cm-md-find {
+  width: 100%;
+  border-width: 0 0 1px;
+  border-radius: 0;
+  box-shadow: none;
+  animation: none;
+}
+
+.cm-md-chg-bar {
+  box-sizing: border-box;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 12px 0 16px;
+  background: rgba(255, 255, 255, 0.96);
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
+  backdrop-filter: blur(14px) saturate(180%);
+  border-bottom: 1px solid var(--chg-hair);
+  font-size: 12.5px;
+  color: var(--chg-ink);
+  white-space: nowrap;
+}
+
+.cm-md-chg-bar button {
+  font: inherit;
+  color: inherit;
+}
+
+/* Shrinks last: "Since" and the start of the base's name always show. */
+.cm-md-chg-since {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 0 1 auto;
+  min-width: 8.5em;
+  overflow: hidden;
+  margin-left: -8px;
+  padding: 5px 8px;
+  border: 0;
+  border-radius: 7px;
+  background: none;
+  color: var(--chg-dim) !important;
+  cursor: pointer;
+}
+
+.cm-md-chg-since:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.cm-md-chg-since-text {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cm-md-chg-since b {
+  color: var(--chg-ink);
+  font-weight: 600;
+}
+
+.cm-md-chg-since svg {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  color: var(--chg-faint);
+}
+
+.cm-md-chg-error {
+  color: #a40e26;
+}
+
+.cm-md-chg-grow {
+  flex: 1;
+}
+
+.cm-md-chg-filter {
+  display: inline-flex;
+  flex: none;
+  padding: 2px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.06);
+}
+
+.cm-md-chg-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 9px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--chg-ink2) !important;
+  font-size: 12px !important;
+  cursor: pointer;
+}
+
+.cm-md-chg-chip-on {
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.14);
+  color: var(--chg-ink) !important;
+  font-weight: 560;
+}
+
+.cm-md-chg-n {
+  color: var(--chg-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.cm-md-chg-bar-narrow .cm-md-chg-chip-name {
+  display: none;
+}
+
+/* Very narrow (the panel open in a small window): the arrows without the
+   count, no layout or Source switch, tighter spacing; Since keeps its room. */
+.cm-md-chg-bar-tight {
+  gap: 6px;
+  padding: 0 8px 0 12px;
+}
+
+.cm-md-chg-bar-tight .cm-md-chg-navn,
+.cm-md-chg-bar-tight .cm-md-chg-vsep,
+.cm-md-chg-bar-tight .cm-md-chg-toggles {
+  display: none;
+}
+
+.cm-md-chg-bar-tight .cm-md-chg-chip {
+  padding: 0 6px;
+}
+
+.cm-md-chg-nav {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+}
+
+.cm-md-chg-navn {
+  min-width: 52px;
+  color: var(--chg-dim);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.cm-md-chg-ib {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: rgba(0, 0, 0, 0.48) !important;
+  cursor: pointer;
+}
+
+.cm-md-chg-ib:hover {
+  background: rgba(0, 0, 0, 0.06);
+  color: var(--chg-ink, #1e1e1e) !important;
+}
+
+.cm-md-chg-ib-on,
+.cm-md-chg-ib-on:hover {
+  background: rgba(9, 105, 218, 0.1);
+  color: #0969da !important;
+}
+
+.cm-md-chg-ib svg {
+  width: 17px;
+  height: 17px;
+}
+
+.cm-md-chg-toggles {
+  display: inline-flex;
+  gap: 1px;
+  flex: none;
+}
+
+.cm-md-chg-vsep {
+  flex: none;
+  width: 1px;
+  height: 18px;
+  background: var(--chg-hair);
+}
+
+.cm-md-chg-done {
+  flex: none;
+  height: 28px;
+  padding: 0 13px;
+  border: 0;
+  border-radius: 99px;
+  background: #0969da;
+  color: #ffffff !important;
+  font-size: 12.5px !important;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cm-md-chg-done:hover {
+  background: #0860c7;
+}
+
+.cm-md-chg-bar :focus-visible {
+  outline: 2px solid rgba(9, 105, 218, 0.55);
+  outline-offset: 1px;
+}
+
+/* ----- faces ----- */
+.cm-md-chg-face {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  box-sizing: border-box;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  color: #ffffff;
+  font: 650 11.5px var(--vscode-font-family, -apple-system, BlinkMacSystemFont, sans-serif);
+  line-height: 1;
+  vertical-align: middle;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.cm-md-chg-face svg {
+  width: 62%;
+  height: 62%;
+}
+
+.cm-md-chg-chip .cm-md-chg-face {
+  width: 16px;
+  height: 16px;
+  font-size: 8px;
+}
+
+.cm-md-chg-face-s {
+  width: 14px;
+  height: 14px;
+  margin: -2px 5px 0 0;
+  font-size: 7.5px;
+}
+
+/* ----- changes in the text ----- */
+.cm-md-chg-ins,
+.cm-md-chg-del {
+  border-radius: 3px;
+  padding: 0.02em 0.07em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  text-decoration: none;
+}
+
+.cm-md-chg-ins {
+  background: rgba(46, 160, 67, 0.17);
+  box-shadow: inset 0 -1.5px 0 rgba(26, 127, 55, 0.42);
+  color: inherit;
+}
+
+.cm-md-chg-ins.cm-md-chg-blk {
+  padding: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.cm-md-chg-del {
+  background: rgba(255, 129, 130, 0.22);
+  color: #86181d;
+  text-decoration: line-through;
+  text-decoration-color: rgba(207, 34, 46, 0.75);
+  text-decoration-thickness: 1.5px;
+  cursor: text;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.cm-md-chg-ins:hover {
+  background: rgba(46, 160, 67, 0.27);
+}
+
+.cm-md-chg-del:hover {
+  background: rgba(255, 129, 130, 0.34);
+}
+
+.cm-md-chg-ins.cm-md-chg-blk:hover {
+  background: none;
+}
+
+.cm-md-chg-ins.cm-md-chg-cur:not(.cm-md-chg-blk),
+.cm-md-chg-del.cm-md-chg-cur,
+.cm-md-chg-gone.cm-md-chg-cur:not(.cm-md-chg-blk),
+.cm-md-chg-soft.cm-md-chg-cur {
+  box-shadow: 0 0 0 2px rgba(9, 105, 218, 0.45);
+}
+
+.cm-md-chg-pilcrow {
+  padding: 0 0.15em;
+  font-size: 0.85em;
+  opacity: 0.8;
+}
+
+/* The older side of side by side: removed text, not struck. */
+.cm-md-chg-gone {
+  border-radius: 3px;
+  padding: 0.02em 0.07em;
+  background: rgba(255, 129, 130, 0.22);
+  color: #86181d;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.cm-md-chg-gone.cm-md-chg-blk {
+  padding: 0;
+  background: none;
+}
+
+/* In the editor: light tints, a wedge where text went. */
+.cm-md-chg-soft {
+  border-radius: 3px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.cm-md-chg-soft-add,
+.cm-md-chg-soft-mod {
+  background: rgba(46, 160, 67, 0.12);
+}
+
+.cm-md-chg-wedge {
+  display: inline-block;
+  width: 0;
+  height: 0;
+  margin: 0 1px;
+  border-top: 6px solid #cf222e;
+  border-right: 4.5px solid transparent;
+  border-left: 4.5px solid transparent;
+  vertical-align: 0.55em;
+  cursor: default;
+}
+
+.cm-md-chg-wedge.cm-md-chg-cur {
+  border-top-color: #0969da;
+}
+
+/* Whole lines: a tint with a bar, drawn on a layer behind the text. */
+.cm-md-chg-tint {
+  border-radius: 0 6px 6px 0;
+}
+
+.cm-md-chg-tint-ins {
+  background: rgba(46, 160, 67, 0.1);
+  box-shadow: inset 3px 0 0 rgba(26, 127, 55, 0.55);
+}
+
+.cm-md-chg-tint-del {
+  background: rgba(255, 129, 130, 0.12);
+  box-shadow: inset 3px 0 0 rgba(207, 34, 46, 0.55);
+}
+
+.cm-md-chg-tint.cm-md-chg-cur {
+  outline: 2px solid rgba(9, 105, 218, 0.45);
+  outline-offset: 1px;
+}
+
+/* Removed lines, drawn where they were. Padding, not margin: CodeMirror
+   measures block widgets without their margins. */
+.cm-md-chg-delblock {
+  position: relative;
+  margin-left: -8px;
+  padding: 2px 8px 2px 14px;
+  border-radius: 0 6px 6px 0;
+  background: rgba(255, 129, 130, 0.12);
+  box-shadow: inset 3px 0 0 rgba(207, 34, 46, 0.55);
+  color: #86181d;
+  text-decoration: line-through;
+  text-decoration-color: rgba(207, 34, 46, 0.6);
+  cursor: text;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.cm-md-chg-delblock.cm-md-chg-cur {
+  outline: 2px solid rgba(9, 105, 218, 0.45);
+  outline-offset: 1px;
+}
+
+.cm-md-chg-delblock .cm-md-chg-gav-block {
+  position: absolute;
+  top: 6px;
+  left: -22px;
+  text-decoration: none;
+}
+
+.cm-md-chg-lite-line {
+  white-space: pre-wrap;
+}
+
+.cm-md-chg-lite-item {
+  display: flex;
+  padding-left: calc(var(--depth, 0) * 1.5em);
+}
+
+.cm-md-chg-lite-bullet {
+  flex: none;
+  width: 1.7em;
+  padding-left: 0.5em;
+  box-sizing: border-box;
+  text-decoration: none;
+}
+
+.cm-md-chg-lite-quote {
+  padding-left: 0.9em;
+  border-left: 3px solid rgba(207, 34, 46, 0.3);
+}
+
+.cm-md-chg-lite-code {
+  font-family: var(--code-font-family, var(--vscode-editor-font-family, monospace));
+  font-size: 0.85em;
+  white-space: pre-wrap;
+}
+
+.cm-md-chg-lite-gap {
+  height: 0.6em;
+}
+
+.cm-md-chg-code {
+  font-family: var(--code-font-family, var(--vscode-editor-font-family, monospace));
+  font-size: 0.9em;
+}
+
+.cm-md-chg-link {
+  color: #b54951;
+}
+
+/* ----- the margin: faces and gutter bars ----- */
+.cm-md-chg-layer {
+  pointer-events: none;
+}
+
+.cm-md-chg-layer > * {
+  pointer-events: auto;
+}
+
+.cm-md-chg-gav {
+  display: flex;
+  cursor: default;
+}
+
+/* Stacked faces: a white ring each and only a 3px overlap, so the face
+   behind (a teal sparkle, say) stays whole enough to read. */
+.cm-md-chg-gav .cm-md-chg-face {
+  width: 20px;
+  height: 20px;
+  font-size: 9.5px;
+  box-shadow: 0 0 0 2px #ffffff;
+}
+
+.cm-md-chg-gav .cm-md-chg-face + .cm-md-chg-face {
+  margin-left: -3px;
+}
+
+.cm-md-chg-gbar {
+  width: 3px;
+  border-radius: 2px;
+  cursor: default;
+}
+
+/* One scheme with Duncan's red and green: added and modified both green
+   (modified a little lighter), deletions the red triangle. */
+.cm-md-chg-gbar-add,
+.cm-md-chg-gbar-mod {
+  background: #2da44e;
+}
+
+.cm-md-chg-gbar-mod {
+  opacity: 0.6;
+}
+
+.cm-md-chg-gbar-rem {
+  width: 0;
+  height: 0;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  border-left: 6px solid #cf222e;
+  border-radius: 0;
+}
+
+/* While the view is on, comment cards, their column, comment highlights and
+   Marker's blue change marks step aside, and the text keeps room on its left
+   for the faces. */
+.cm-editor.cm-md-chg-on .cm-md-comments-layer,
+.cm-editor.cm-md-chg-on > .cm-md-comments-pill,
+.cm-editor.cm-md-chg-on .cm-md-change-layer {
+  display: none;
+}
+
+.cm-editor.cm-md-chg-on:has(> .cm-md-comments-margin) > .cm-scroller,
+.cm-editor.cm-md-chg-on:has(> .cm-md-comments-compact) > .cm-scroller {
+  padding-right: 0;
+}
+
+.cm-editor.cm-md-chg-on .cm-md-comment {
+  background: none;
+  box-shadow: none;
+}
+
+.cm-editor.cm-md-chg-on > .cm-scroller > .cm-content,
+.cm-md-chg-pane-single .cm-editor > .cm-scroller > .cm-content {
+  padding-left: max(1rem, min(52px, calc(52px - (100% - 800px) / 2)));
+}
+
+/* With the side rail beside the text (no panel holding it), the faces go
+   right of the rail's 58px column rather than under its buttons. */
+.cm-editor.cm-md-chg-on:has(> .cm-md-rail):not(:has(> .cm-md-rail-panel-inline)) > .cm-scroller > .cm-content,
+.cm-editor:has(> .cm-md-rail):not(:has(> .cm-md-rail-panel-inline)) .cm-md-chg-pane-single .cm-editor > .cm-scroller > .cm-content {
+  padding-left: max(1rem, min(106px, calc(106px - (100% - 800px) / 2)));
+}
+
+.cm-editor:has(> .cm-md-rail):not(:has(> .cm-md-rail-panel-inline)) > .cm-md-chg-overlay-side .cm-md-chg-side-scroll {
+  padding-left: 46px;
+}
+
+/* ----- the hover bar ----- */
+.cm-md-chg-cbar {
+  position: absolute;
+  z-index: 45;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  box-sizing: border-box;
+  padding: 0 4px 0 7px;
+  border-radius: 9px;
+  background: #ffffff;
+  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.16), 0 6px 20px rgba(0, 0, 0, 0.13);
+  color: var(--chg-ink);
+  font-size: 12px;
+  line-height: 1;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(3px);
+}
+
+.cm-md-chg-cbar-shown {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+}
+
+.cm-md-chg-cbar .cm-md-chg-face {
+  width: 18px;
+  height: 18px;
+  font-size: 8.5px;
+}
+
+.cm-md-chg-who {
+  font-weight: 600;
+}
+
+.cm-md-chg-when {
+  color: var(--chg-faint);
+}
+
+.cm-md-chg-was {
+  max-width: 220px;
+  overflow: hidden;
+  padding-left: 8px;
+  border-left: 1px solid var(--chg-hair);
+  color: var(--chg-dim);
+  text-overflow: ellipsis;
+}
+
+.cm-md-chg-was s {
+  color: #86181d;
+  text-decoration-color: rgba(207, 34, 46, 0.7);
+}
+
+.cm-md-chg-rv {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  padding: 0 8px 0 6px;
+  border: 0;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.05);
+  color: var(--chg-ink2);
+  font: 600 12px var(--vscode-font-family, -apple-system, BlinkMacSystemFont, sans-serif);
+  cursor: pointer;
+}
+
+.cm-md-chg-rv:hover {
+  background: rgba(207, 34, 46, 0.1);
+  color: #a40e26;
+}
+
+.cm-md-chg-rv svg {
+  width: 14px;
+  height: 14px;
+}
+
+.cm-md-chg-rv[disabled] {
+  opacity: 0.4;
+  cursor: default;
+  background: rgba(0, 0, 0, 0.04);
+  color: var(--chg-ink2);
+}
+
+/* ----- older texts, Source, side by side: read-only editors over the document ----- */
+.cm-md-chg-overlay {
+  position: absolute;
+  z-index: 4;
+  box-sizing: border-box;
+  overflow: hidden;
+  background: var(--vscode-editor-background, #ffffff);
+}
+
+.cm-md-chg-pane-single {
+  height: 100%;
+}
+
+.cm-md-chg-pane > .cm-editor {
+  height: 100%;
+  background: transparent;
+}
+
+/* Rules keyed on the main editor (the comment column, the rail's gutter)
+   reach these nested editors too; they keep their own width. */
+.cm-md-chg-overlay .cm-scroller {
+  padding-right: 0 !important;
+}
+
+.cm-md-chg-pane .cm-content {
+  cursor: default;
+}
+
+.cm-md-chg-side-scroll {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.cm-md-chg-side-head {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 30px minmax(0, 1fr);
+  padding: 16px 20px 8px;
+  background: var(--vscode-editor-background, #ffffff);
+}
+
+.cm-md-chg-hd {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  overflow: hidden;
+  padding: 2px 12px 4px;
+  color: var(--chg-faint);
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.cm-md-chg-hd b {
+  overflow: hidden;
+  color: var(--chg-ink2);
+  font-weight: 600;
+  text-overflow: ellipsis;
+}
+
+.cm-md-chg-side-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 30px minmax(0, 1fr);
+  margin: 0 20px;
+  padding-bottom: 150px;
+}
+
+.cm-md-chg-side-rows {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.cm-md-chg-row {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.022);
+}
+
+.cm-md-chg-side-mid {
+  position: relative;
+}
+
+.cm-md-chg-rowrevert {
+  position: absolute;
+  left: 3px;
+  width: 24px;
+  height: 24px;
+  opacity: 0;
+}
+
+.cm-md-chg-rowrevert svg {
+  width: 15px;
+  height: 15px;
+}
+
+.cm-md-chg-rowrevert.cm-md-chg-row-hover,
+.cm-md-chg-rowrevert:hover,
+.cm-md-chg-rowrevert:focus-visible {
+  opacity: 1;
+}
+
+.cm-md-chg-pane-left > .cm-editor,
+.cm-md-chg-pane-right > .cm-editor {
+  height: auto;
+  font-size: 15.5px;
+}
+
+.cm-md-chg-pane-left .cm-scroller,
+.cm-md-chg-pane-right .cm-scroller {
+  overflow: visible;
+}
+
+/* Half-width columns: smaller headings (mockup .sbs .h1 / .h2). */
+.cm-md-chg-pane-left .cm-md-h1,
+.cm-md-chg-pane-right .cm-md-h1 {
+  font-size: 1.75em;
+}
+
+.cm-md-chg-pane-left .cm-md-h2,
+.cm-md-chg-pane-right .cm-md-h2 {
+  font-size: 1.4em;
+}
+
+.cm-md-chg-pane-left .cm-md-h3,
+.cm-md-chg-pane-right .cm-md-h3 {
+  font-size: 1.2em;
+}
+
+.cm-md-chg-pane-left .cm-content,
+.cm-md-chg-pane-right .cm-content {
+  max-width: none;
+  padding: 0 6px;
+}
+
+.cm-md-chg-spacer-hatch {
+  box-sizing: border-box;
+  border: 4px solid transparent;
+  border-width: 4px 0;
+  border-radius: 6px;
+  background: repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.045) 0 1.5px, transparent 1.5px 7px) padding-box;
+}
+
+/* Source: the raw Markdown, monospace, the same highlights. */
+.cm-editor.cm-md-chg-source {
+  height: 100%;
+  background: transparent;
+  color: #24292f;
+}
+
+.cm-editor.cm-md-chg-source .cm-content {
+  box-sizing: border-box;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 28px 1rem 170px;
+  font: 13.5px/1.75 var(--code-font-family, 'SF Mono', ui-monospace, Menlo, monospace);
+}
+
+.cm-md-chg-pane-left .cm-editor.cm-md-chg-source .cm-content,
+.cm-md-chg-pane-right .cm-editor.cm-md-chg-source .cm-content {
+  max-width: none;
+  padding: 0 6px;
+  font-size: 12.5px;
+  line-height: 1.7;
+}
+
+.cm-editor.cm-md-chg-source .cm-scroller {
+  font-family: inherit;
+}
+
+/* ----- the Changes panel: the history ----- */
+.cm-md-chg-tl {
+  padding: 2px 8px 12px;
+  color: var(--chg-ink);
+}
+
+.cm-md-chg-tr {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 8px 8px 9px 6px;
+  border-radius: 9px;
+  cursor: pointer;
+  outline: none;
+}
+
+.cm-md-chg-tr:hover {
+  background: rgba(0, 0, 0, 0.04);
+}
+
+.cm-md-chg-tr:focus-visible {
+  box-shadow: 0 0 0 2px rgba(9, 105, 218, 0.45);
+}
+
+.cm-md-chg-tr-from,
+.cm-md-chg-tr-to,
+.cm-md-chg-tr-to-now {
+  background: #ffffff;
+  box-shadow: 0 0 0 1px var(--chg-hair);
+}
+
+.cm-md-chg-tr-from:hover,
+.cm-md-chg-tr-to:hover,
+.cm-md-chg-tr-to-now:hover {
+  background: #ffffff;
+}
+
+/* The timeline: a line through the nodes, blue between the two ends. */
+.cm-md-chg-tr::before,
+.cm-md-chg-tr::after {
+  content: "";
+  position: absolute;
+  left: 16.25px;
+  width: 1.5px;
+  background: rgba(0, 0, 0, 0.12);
+}
+
+.cm-md-chg-tr::before {
+  top: 0;
+  height: 13px;
+}
+
+.cm-md-chg-tr::after {
+  top: 25px;
+  bottom: 0;
+}
+
+.cm-md-chg-tr:first-child::before,
+.cm-md-chg-tr:last-child::after {
+  display: none;
+}
+
+.cm-md-chg-tr-up::before,
+.cm-md-chg-tr-down::after {
+  background: #0969da;
+}
+
+.cm-md-chg-node {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 22px;
+  height: 20px;
+}
+
+.cm-md-chg-n-now {
+  width: 11px;
+  height: 11px;
+  box-sizing: border-box;
+  border: 2px solid #0969da;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+.cm-md-chg-n-commit {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #6e7781;
+  box-shadow: 0 0 0 2.5px var(--rail-panel, #f9f9fa);
+}
+
+.cm-md-chg-tr-from .cm-md-chg-n-commit,
+.cm-md-chg-tr-to .cm-md-chg-n-commit {
+  box-shadow: 0 0 0 2.5px #ffffff;
+}
+
+.cm-md-chg-n-cp {
+  width: 9px;
+  height: 9px;
+  box-sizing: border-box;
+  border: 1.6px solid #0f8b8d;
+  border-radius: 1.5px;
+  background: #ffffff;
+  transform: rotate(45deg);
+}
+
+.cm-md-chg-n-stamp {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.14);
+  color: #0969da;
+}
+
+.cm-md-chg-n-stamp svg {
+  width: 14px;
+  height: 14px;
+}
+
+.cm-md-chg-tx {
+  flex: 1;
+  min-width: 0;
+}
+
+.cm-md-chg-tt {
+  display: block;
+  font-size: 13px;
+  font-weight: 580;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.cm-md-chg-tr-now .cm-md-chg-tt {
+  color: #0969da;
+}
+
+.cm-md-chg-mt {
+  display: block;
+  margin-top: 3px;
+  color: var(--chg-faint);
+  font-size: 11.5px;
+  line-height: 1.45;
+}
+
+.cm-md-chg-mt code {
+  color: rgba(0, 0, 0, 0.45);
+  font: 10.5px var(--code-font-family, 'SF Mono', ui-monospace, Menlo, monospace);
+}
+
+.cm-md-chg-tag {
+  flex: none;
+  margin-top: 1px;
+  padding: 2px 6px;
+  border-radius: 99px;
+  background: rgba(9, 105, 218, 0.09);
+  color: #0969da;
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.cm-md-chg-note {
+  margin: 4px 14px 0;
+  padding: 9px 11px;
+  border-radius: 9px;
+  background: rgba(0, 0, 0, 0.035);
+  color: var(--chg-dim);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cm-md-chg-ins,
+  .cm-md-chg-del {
+    transition: background 120ms;
+  }
+
+  .cm-md-chg-cbar {
+    transition: opacity 120ms, transform 140ms;
+  }
+
+  .cm-md-chg-rowrevert {
+    transition: opacity 120ms;
+  }
+}

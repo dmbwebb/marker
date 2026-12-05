@@ -1,0 +1,14 @@
+/* Embed additions, appended after Marker's styles.css. The build scopes every
+   rule under .marker-embed (the host's editor element); rules written here
+   already start with it and are left as they are. */
+
+/* The editor fills its host element rather than the window, and the find
+   bar's width breakpoints (converted to container queries by the build)
+   measure the host element, so its width must not depend on its content. */
+.marker-embed {
+  container-type: inline-size;
+}
+
+.marker-embed .cm-editor {
+  height: 100%;
+}

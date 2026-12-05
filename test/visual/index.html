@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>WYSIWYG Visual Test</title>
+  <style>
+    /* Simulate VS Code dark theme CSS variables */
+    :root {
+      --vscode-editor-foreground: #d4d4d4;
+      --vscode-editor-background: #1e1e1e;
+      --vscode-editorCursor-foreground: #d4d4d4;
+      --vscode-editor-selectionBackground: rgba(38, 79, 120, 0.5);
+      --vscode-editor-font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --vscode-editor-font-size: 15px;
+      --vscode-font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --vscode-textLink-foreground: #3794ff;
+      --vscode-textCodeBlock-background: rgba(255, 255, 255, 0.06);
+      --vscode-textBlockQuote-border: rgba(127, 127, 127, 0.3);
+      --vscode-editorWidget-border: rgba(127, 127, 127, 0.3);
+      --vscode-editorWarning-foreground: #cca700;
+      --vscode-testing-iconPassed: #73c991;
+    }
+    body {
+      margin: 0;
+      padding: 0;
+      background: #1e1e1e;
+      color: #d4d4d4;
+    }
+  </style>
+  <link rel="stylesheet" href="../../src/webview/styles.css">
+</head>
+<body>
+  <div id="test-toolbar" style="position:fixed;top:0;right:0;z-index:9999;background:#2d2d2d;padding:8px 12px;border-radius:0 0 0 8px;display:flex;gap:8px;align-items:center;font-size:12px;color:#ccc;flex-wrap:wrap;max-width:min(980px,100vw);">
+    <span id="scroll-indicator" style="font-family:monospace;min-width:120px;">scroll: 0</span>
+    <button onclick="loadSampleDoc()" style="padding:2px 8px;cursor:pointer;">Load sample</button>
+    <button onclick="loadLongDoc()" style="padding:2px 8px;cursor:pointer;">Load long document</button>
+    <button onclick="runScrollTest('top')" style="padding:2px 8px;cursor:pointer;">Edit top</button>
+    <button onclick="runScrollTest('middle')" style="padding:2px 8px;cursor:pointer;">Edit middle</button>
+    <button onclick="runScrollTest('bottom')" style="padding:2px 8px;cursor:pointer;">Edit bottom</button>
+    <button onclick="runScrollTest('insert')" style="padding:2px 8px;cursor:pointer;">Insert lines</button>
+    <button onclick="runClickTargetTest()" style="padding:2px 8px;cursor:pointer;background:#335;">Visible target test</button>
+    <button onclick="runFullClickTargetSweep()" style="padding:2px 8px;cursor:pointer;background:#335;">Full target sweep</button>
+    <button onclick="runInteractionStressTest()" style="padding:2px 8px;cursor:pointer;background:#533;">Interaction stress</button>
+    <span id="test-result" style="font-family:monospace;min-width:220px;"></span>
+  </div>
+  <div id="editor"></div>
+  <script src="../../dist/visual-test/editor.js"></script>
+  <script>
+    // Show live scroll position
+    function updateScrollIndicator() {
+      const view = window._view;
+      if (!view) return;
+      const el = document.getElementById('scroll-indicator');
+      if (el) el.textContent = 'scroll: ' + Math.round(view.scrollDOM.scrollTop);
+      requestAnimationFrame(updateScrollIndicator);
+    }
+    requestAnimationFrame(updateScrollIndicator);
+
+    let editCounter = 0;
+
+    function setResult(text, ok) {
+      const el = document.getElementById('test-result');
+      if (!el) return;
+      el.textContent = text;
+      el.style.color = ok ? '#73c991' : '#f48771';
+    }
+
+    async function loadSampleDoc() {
+      if (!window._sampleDoc || !window._simulateExternalEdit) return;
+      window._simulateExternalEdit(window._sampleDoc);
+      await nextFrame();
+      window._view.scrollDOM.scrollTop = 0;
+      setResult('sample loaded', true);
+    }
+
+    // A long real document for stress tests; local only (not in the public repo).
+    async function loadLongDoc() {
+      try {
+        const response = await fetch('/test/visual/local-long-document.fixture.md', { cache: 'no-store' });
+        if (!response.ok) {
+          setResult('long document missing', false);
+          return;
+        }
+        window._simulateExternalEdit(await response.text());
+        await nextFrame();
+        window._view.scrollDOM.scrollTop = 0;
+        setResult('long document loaded', true);
+      } catch (error) {
+        setResult('long document load failed', false);
+        console.error(error);
+      }
+    }
+
+    function nextFrame() {
+      return new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    }
+
+    function findWidgetSourceLines(doc) {
+      const text = doc.toString();
+      const replacedLines = new Set();
+      const addRange = (from, to) => {
+        const start = doc.lineAt(from).number;
+        const end = doc.lineAt(to).number;
+        for (let line = start; line <= end; line++) replacedLines.add(line);
+      };
+
+      let match;
+      const displayMath = /\$\$[\s\S]+?\$\$/g;
+      while ((match = displayMath.exec(text)) !== null) {
+        addRange(match.index, match.index + match[0].length);
+      }
+
+      const lines = text.split('\n');
+      for (let i = 0; i < lines.length; i++) {
+        if (/^\s*\|.*\|\s*$/.test(lines[i])) replacedLines.add(i + 1);
+        if (/^```mermaid/.test(lines[i])) {
+          let j = i;
+          while (j < lines.length && !(/^```\s*$/.test(lines[j]) && j > i)) {
+            replacedLines.add(j + 1);
+            j++;
+          }
+          if (j < lines.length) replacedLines.add(j + 1);
+        }
+      }
+
+      return replacedLines;
+    }
+
+    function testVisibleClickTargets() {
+      const view = window._view;
+      const doc = view.state.doc;
+      const replacedLines = findWidgetSourceLines(doc);
+      const failures = [];
+      let tested = 0;
+
+      for (let lineNum = 1; lineNum <= doc.lines; lineNum++) {
+        if (replacedLines.has(lineNum)) continue;
+        const line = doc.line(lineNum);
+        if (line.length === 0) continue;
+
+        const testPos = line.from + Math.min(3, line.length);
+        let coords;
+        try {
+          coords = view.coordsAtPos(testPos);
+        } catch {
+          continue;
+        }
+        if (!coords) continue;
+
+        const relY = coords.top - view.scrollDOM.getBoundingClientRect().top;
+        if (relY < 0 || relY > view.scrollDOM.clientHeight) continue;
+
+        const roundTrip = view.posAtCoords({
+          x: Math.max(coords.left + 30, 400),
+          y: (coords.top + coords.bottom) / 2,
+        });
+        if (roundTrip === null) continue;
+
+        const rtLine = doc.lineAt(roundTrip).number;
+        tested++;
+        if (rtLine !== lineNum) {
+          failures.push({
+            lineNum,
+            rtLine,
+            text: line.text.slice(0, 80),
+            y: Math.round(relY),
+          });
+        }
+      }
+
+      return { tested, failures };
+    }
+
+    function runScrollTest(where) {
+      const view = window._view;
+      if (!view) return;
+      const scrollBefore = view.scrollDOM.scrollTop;
+      editCounter++;
+
+      if (where === 'top') {
+        // Edit line 3 (near top of doc) — shouldn't affect scroll if scrolled down
+        window._editLine(3, '## Inline Formatting (edit #' + editCounter + ')');
+      } else if (where === 'middle') {
+        // Edit somewhere in the middle
+        window._editLine(55, 'Try clicking on each formatted word — edited #' + editCounter);
+      } else if (where === 'bottom') {
+        // Edit near the bottom
+        window._editLine(160, 'The end. (edit #' + editCounter + ')');
+      } else if (where === 'insert') {
+        // Insert new lines in the middle
+        window._insertAfterLine(50, '\n> Inserted blockquote #' + editCounter + '\n');
+      }
+
+      // Check scroll preservation after a frame
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          const scrollAfter = view.scrollDOM.scrollTop;
+          const delta = Math.abs(scrollAfter - scrollBefore);
+          setResult(delta < 2 ? 'PASS (delta=' + delta + ')' : 'DRIFT ' + delta + 'px', delta < 2);
+        });
+      });
+    }
+
+    /**
+     * Click targeting test: for every visible text line, check that
+     * coordsAtPos → posAtCoords round-trips back to the same line.
+     * This catches height measurement errors from block widget margins.
+     */
+    function runClickTargetTest() {
+      const view = window._view;
+      if (!view) return;
+      const { tested, failures } = testVisibleClickTargets();
+      failures.forEach((failure) => console.warn('Click targeting FAIL', failure));
+      setResult(
+        failures.length === 0 ? `PASS ${tested} lines` : `FAIL ${failures.length}/${tested}`,
+        failures.length === 0
+      );
+    }
+
+    async function runFullClickTargetSweep() {
+      const view = window._view;
+      if (!view) return;
+      const scrollDOM = view.scrollDOM;
+      const maxScroll = Math.max(0, scrollDOM.scrollHeight - scrollDOM.clientHeight);
+      const steps = 10;
+      let tested = 0;
+      const failures = [];
+
+      setResult('sweeping...', true);
+      for (let i = 0; i <= steps; i++) {
+        scrollDOM.scrollTop = Math.round((maxScroll * i) / steps);
+        await nextFrame();
+        const result = testVisibleClickTargets();
+        tested += result.tested;
+        failures.push(...result.failures.map((failure) => ({
+          scrollTop: Math.round(scrollDOM.scrollTop),
+          ...failure,
+        })));
+      }
+
+      failures.slice(0, 25).forEach((failure) => console.warn('Click targeting FAIL', failure));
+      setResult(
+        failures.length === 0 ? `PASS sweep ${tested}` : `FAIL sweep ${failures.length}/${tested}`,
+        failures.length === 0
+      );
+      return { tested, failures };
+    }
+
+    function findDisplayMathBlocks(doc) {
+      const text = doc.toString();
+      const blocks = [];
+      const displayMath = /\$\$[\s\S]+?\$\$/g;
+      let match;
+      while ((match = displayMath.exec(text)) !== null) {
+        const from = match.index;
+        const to = from + match[0].length;
+        blocks.push({
+          from,
+          to,
+          startLine: doc.lineAt(from).number,
+          endLine: doc.lineAt(to).number,
+          rawNeedle: match[0].replace(/^\$\$|\$\$$/g, '').trim().slice(0, 35),
+        });
+      }
+      return blocks;
+    }
+
+    async function runMathDragSweep() {
+      const view = window._view;
+      const doc = view.state.doc;
+      const failures = [];
+      let tested = 0;
+
+      for (const block of findDisplayMathBlocks(doc)) {
+        const anchorLine = Math.max(1, block.startLine - 2);
+        const anchor = doc.line(anchorLine).from + Math.min(2, doc.line(anchorLine).length);
+
+        view.dispatch({ selection: { anchor }, scrollIntoView: true });
+        await nextFrame();
+        const baselineWidgets = view.dom.querySelectorAll('.cm-md-math-display').length;
+
+        for (let lineNo = block.startLine; lineNo <= block.endLine; lineNo++) {
+          const line = doc.line(lineNo);
+          const head = Math.min(block.to - 1, line.from + Math.max(1, Math.floor(line.length / 2)));
+          view.dispatch({ selection: { anchor, head }, userEvent: 'select.pointer' });
+          await nextFrame();
+
+          const widgets = view.dom.querySelectorAll('.cm-md-math-display').length;
+          const rawVisible = view.dom.innerText.includes(block.rawNeedle);
+          tested++;
+          if (rawVisible || widgets < baselineWidgets) {
+            failures.push({
+              type: 'math-drag',
+              block: `${block.startLine}-${block.endLine}`,
+              lineNo,
+              rawVisible,
+              baselineWidgets,
+              widgets,
+              rawNeedle: block.rawNeedle,
+            });
+          }
+        }
+      }
+
+      return { tested, failures };
+    }
+
+    async function runSelectionDispatchDragTest() {
+      const view = window._view;
+      const doc = view.state.doc;
+      const replacedLines = findWidgetSourceLines(doc);
+      const failures = [];
+      let tested = 0;
+
+      for (let startLine = 1; startLine <= doc.lines; startLine += 11) {
+        if (replacedLines.has(startLine)) continue;
+        const endLine = Math.min(doc.lines, startLine + 8);
+        if (replacedLines.has(endLine)) continue;
+        const start = doc.line(startLine);
+        const end = doc.line(endLine);
+        if (!start.length || !end.length) continue;
+
+        const anchor = start.from + Math.min(2, start.length);
+        const head = end.from + Math.min(8, end.length);
+        view.dispatch({ selection: { anchor, head }, userEvent: 'select.pointer' });
+        await nextFrame();
+
+        const selection = view.state.selection.main;
+        const fromLine = doc.lineAt(selection.from).number;
+        const toLine = doc.lineAt(selection.to).number;
+        tested++;
+        if (fromLine > startLine || toLine < endLine) {
+          failures.push({
+            type: 'selection-dispatch-drag',
+            startLine,
+            endLine,
+            fromLine,
+            toLine,
+          });
+        }
+      }
+
+      return { tested, failures };
+    }
+
+    async function runInteractionStressTest() {
+      const view = window._view;
+      if (!view) return;
+      setResult('interaction stress...', true);
+
+      const clickSweep = await runFullClickTargetSweep();
+      const mathDrag = await runMathDragSweep();
+      const selectionDrag = await runSelectionDispatchDragTest();
+      const failures = [
+        ...clickSweep.failures,
+        ...mathDrag.failures,
+        ...selectionDrag.failures,
+      ];
+      const tested = clickSweep.tested + mathDrag.tested + selectionDrag.tested;
+
+      failures.slice(0, 50).forEach((failure) => console.warn('Interaction stress FAIL', failure));
+      setResult(
+        failures.length === 0 ? `PASS interaction ${tested}` : `FAIL interaction ${failures.length}/${tested}`,
+        failures.length === 0
+      );
+      return { tested, failures };
+    }
+  </script>
+</body>
+</html>
