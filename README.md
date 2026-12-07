@@ -2,6 +2,8 @@
 
 A lightweight Markdown reader and writer for the Mac.
 
+![Marker showing a Markdown note with headings, lists, a quote and a table; the cursor sits in the title, so its # is visible](docs/screenshot.png)
+
 Marker opens `.md` files from Finder and shows them as formatted text you can edit in place. The Markdown syntax (`**`, `#`, `[]()`) stays hidden until the cursor enters it, as in Obsidian or Typora, and every edit is saved straight back to the plain `.md` file. It suits reading and lightly editing notes, reports and the Markdown files that coding agents write.
 
 It is a small native app (one Swift file around a WebKit view) with an editor built on [CodeMirror 6](https://codemirror.net/).
